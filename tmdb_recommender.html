@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TMDB Movie Recommender</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:#0f0f1a;color:#e2e8f0;font-size:15px;line-height:1.6;min-height:100vh}
+
+/* ── Header ── */
+header{background:linear-gradient(135deg,#1a237e 0%,#283593 55%,#1565c0 100%);padding:36px 24px 28px;text-align:center;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 50%,rgba(99,102,241,.18) 0%,transparent 60%)}
+header h1{font-size:2rem;font-weight:800;letter-spacing:-.5px;position:relative}
+header p{margin-top:6px;opacity:.8;font-size:.95rem;position:relative}
+.hero-badges{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative}
+.hb{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 14px;font-size:.77rem}
+
+/* ── Layout ── */
+.app{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+
+/* ── Input panel ── */
+.input-panel{background:#1e1e2e;border:1px solid #2d2d44;border-radius:16px;padding:24px 26px;margin-bottom:28px}
+.input-panel h2{font-size:1rem;font-weight:700;color:#a5b4fc;margin-bottom:16px;letter-spacing:.3px;text-transform:uppercase;font-size:.78rem}
+
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:160px}
+.field label{font-size:.75rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px}
+.field input,.field select{background:#0f0f1a;border:1px solid #334155;border-radius:8px;color:#e2e8f0;padding:9px 13px;font-size:.88rem;outline:none;transition:border .15s}
+.field input:focus,.field select:focus{border-color:#6366f1}
+.field input::placeholder{color:#475569}
+
+.cast-wrap{position:relative;flex:1;min-width:200px}
+.cast-dropdown{position:absolute;top:100%;left:0;right:0;background:#1e1e2e;border:1px solid #334155;border-radius:8px;max-height:200px;overflow-y:auto;z-index:100;display:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.cast-dropdown.open{display:block}
+.cast-opt{padding:8px 13px;font-size:.85rem;cursor:pointer;color:#e2e8f0;transition:background .1s}
+.cast-opt:hover{background:#2d2d44}
+.cast-opt mark{background:transparent;color:#a5b4fc;font-weight:700}
+
+.cast-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cast-tag{display:inline-flex;align-items:center;gap:5px;background:#312e81;border:1px solid #4338ca;border-radius:14px;padding:3px 10px 3px 12px;font-size:.78rem;color:#c7d2fe}
+.cast-tag button{background:none;border:none;color:#818cf8;cursor:pointer;font-size:.85rem;line-height:1;padding:0 2px}
+.cast-tag button:hover{color:#f87171}
+
+.btn-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.btn{padding:10px 24px;border-radius:8px;border:none;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .15s}
+.btn-primary{background:#4338ca;color:#fff}
+.btn-primary:hover{background:#4f46e5}
+.btn-clear{background:#1e293b;border:1px solid #334155;color:#94a3b8}
+.btn-clear:hover{background:#263148;color:#e2e8f0}
+.results-meta{font-size:.8rem;color:#64748b}
+
+/* ── Scoring explainer ── */
+.how-it-works{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:12px 16px;margin-bottom:24px;font-size:.8rem;color:#64748b;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.how-it-works strong{color:#94a3b8}
+.score-pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.72rem;font-weight:700}
+.sp-genre{background:#312e8155;border:1px solid #4338ca;color:#a5b4fc}
+.sp-cast{background:#14532d55;border:1px solid #15803d;color:#86efac}
+.sp-rating{background:#78350f55;border:1px solid #d97706;color:#fcd34d}
+.sp-pop{background:#1e1b4b55;border:1px solid #6366f1;color:#c7d2fe}
+
+/* ── Results grid ── */
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+
+.movie-card{background:#1e1e2e;border:1px solid #2d2d44;border-radius:14px;padding:18px 16px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;overflow:hidden}
+.movie-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.4);border-color:#4338ca}
+.movie-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.movie-card.score-high::before{background:linear-gradient(90deg,#4338ca,#7c3aed)}
+.movie-card.score-mid::before{background:linear-gradient(90deg,#0891b2,#2563eb)}
+.movie-card.score-low::before{background:#1e293b}
+
+.mc-score{position:absolute;top:14px;right:14px;background:#0f0f1a;border:1px solid #334155;border-radius:8px;padding:3px 8px;font-size:.72rem;font-weight:700;color:#a5b4fc}
+.mc-year{font-size:.72rem;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.mc-title{font-size:.98rem;font-weight:700;color:#f1f5f9;line-height:1.3;margin-bottom:5px;padding-right:46px}
+.mc-director{font-size:.78rem;color:#6366f1;margin-bottom:8px}
+.mc-genres{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px}
+.mc-genre-pill{font-size:.66rem;font-weight:600;padding:2px 7px;border-radius:8px;border:1px solid}
+.mc-cast{font-size:.76rem;color:#64748b;line-height:1.5;margin-bottom:9px}
+.mc-cast span{color:#94a3b8;font-weight:500}
+.mc-cast .match-name{color:#86efac;font-weight:700}
+.mc-footer{display:flex;align-items:center;gap:10px;border-top:1px solid #1e293b;padding-top:8px;font-size:.78rem}
+.mc-rating{color:#fcd34d;font-weight:700}
+.mc-votes{color:#475569}
+.mc-ov-btn{margin-left:auto;color:#6366f1;font-size:.72rem;cursor:pointer;border:none;background:none;text-decoration:underline}
+.mc-overview{font-size:.78rem;color:#64748b;margin-top:8px;line-height:1.55;display:none;border-top:1px solid #1e293b;padding-top:8px}
+
+/* Match badges */
+.match-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}
+.match-badge{font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:8px}
+.mb-genre{background:#312e81;color:#a5b4fc}
+.mb-cast{background:#14532d;color:#86efac}
+
+/* ── Empty / loading states ── */
+.state-box{text-align:center;padding:60px 20px;color:#334155}
+.state-box .state-icon{font-size:2.5rem;margin-bottom:12px}
+.state-box p{font-size:.9rem}
+
+/* ── Genre colour map ── */
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎬 Movie Recommender</h1>
+  <p>Pick genres and cast members — get ranked matches from 3,652 films</p>
+  <div class="hero-badges">
+    <span class="hb">3,652 movies</span>
+    <span class="hb">Genre × Cast × Rating scoring</span>
+    <span class="hb">Instant · no server</span>
+  </div>
+</header>
+
+<div class="app">
+
+  <!-- ── INPUT PANEL ── -->
+  <div class="input-panel">
+    <h2>🎯 Build your recommendation</h2>
+
+    <div class="row">
+      <!-- Genre multi-select -->
+      <div class="field" style="flex:2;min-width:220px">
+        <label>Genres (pick 1–4)</label>
+        <div id="genre-checkboxes" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px"></div>
+      </div>
+
+      <!-- Rating floor -->
+      <div class="field" style="max-width:160px">
+        <label>Min Rating ★</label>
+        <select id="min-rating">
+          <option value="0">Any</option>
+          <option value="6" selected>6.0+</option>
+          <option value="7">7.0+</option>
+          <option value="7.5">7.5+</option>
+          <option value="8">8.0+</option>
+        </select>
+      </div>
+
+      <!-- Year range -->
+      <div class="field" style="max-width:150px">
+        <label>From year</label>
+        <select id="from-year">
+          <option value="1900">Any year</option>
+          <option value="1980">1980+</option>
+          <option value="1990">1990+</option>
+          <option value="2000" selected>2000+</option>
+          <option value="2010">2010+</option>
+        </select>
+      </div>
+
+      <!-- How many -->
+      <div class="field" style="max-width:120px">
+        <label>Show top</label>
+        <select id="top-n">
+          <option value="12" selected>12</option>
+          <option value="24">24</option>
+          <option value="48">48</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Cast search -->
+    <div class="row" style="margin-bottom:0">
+      <div class="field cast-wrap" id="cast-wrap">
+        <label>Cast / Actor (optional — type to search)</label>
+        <input type="text" id="cast-input" placeholder="e.g. Tom Hanks, Scarlett Johansson…" autocomplete="off" oninput="onCastInput()" onkeydown="onCastKey(event)"/>
+        <div class="cast-dropdown" id="cast-dropdown"></div>
+      </div>
+    </div>
+    <div class="cast-tags" id="cast-tags"></div>
+
+    <div class="btn-row" style="margin-top:14px">
+      <button class="btn btn-primary" onclick="recommend()">🔍 Find movies</button>
+      <button class="btn btn-clear" onclick="clearAll()">✕ Clear</button>
+      <span class="results-meta" id="results-meta"></span>
+    </div>
+  </div>
+
+  <!-- ── SCORING LEGEND ── -->
+  <div class="how-it-works">
+    <strong>How scores work:</strong>
+    <span><span class="score-pill sp-genre">Genre</span> +3 per matching genre</span>
+    <span><span class="score-pill sp-cast">Cast</span> +5 per matching actor</span>
+    <span><span class="score-pill sp-rating">Rating</span> +0–2 bonus for ★ 7–9+</span>
+    <span><span class="score-pill sp-pop">Popularity</span> +0–1 for vote count</span>
+    <span style="color:#475569">Sorted by total score · ties broken by rating</span>
+  </div>
+
+  <!-- ── RESULTS ── -->
+  <div id="results">
+    <div class="state-box">
+      <div class="state-icon">🎬</div>
+      <p>Select at least one genre and click <strong>Find movies</strong></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  GENRE CONFIG
+// ═══════════════════════════════════════════════════
+const GENRE_STYLE = {
+  'Action':         {bg:'#1e3a8a',border:'#2563eb',text:'#93c5fd'},
+  'Adventure':      {bg:'#14532d',border:'#16a34a',text:'#86efac'},
+  'Animation':      {bg:'#78350f',border:'#d97706',text:'#fcd34d'},
+  'Comedy':         {bg:'#312e81',border:'#6366f1',text:'#c7d2fe'},
+  'Crime':          {bg:'#831843',border:'#db2777',text:'#fbcfe8'},
+  'Drama':          {bg:'#1e293b',border:'#64748b',text:'#cbd5e1'},
+  'Fantasy':        {bg:'#3b0764',border:'#9333ea',text:'#e9d5ff'},
+  'Horror':         {bg:'#450a0a',border:'#ef4444',text:'#fca5a5'},
+  'Mystery':        {bg:'#0c4a6e',border:'#0891b2',text:'#a5f3fc'},
+  'Romance':        {bg:'#881337',border:'#f43f5e',text:'#fda4af'},
+  'Science Fiction':{bg:'#1e1b4b',border:'#4f46e5',text:'#c7d2fe'},
+  'Thriller':       {bg:'#2e1065',border:'#7c3aed',text:'#ddd6fe'},
+  'Family':         {bg:'#065f46',border:'#059669',text:'#6ee7b7'},
+  'History':        {bg:'#422006',border:'#b45309',text:'#fde68a'},
+  'Music':          {bg:'#1a1a2e',border:'#8b5cf6',text:'#ddd6fe'},
+  'default':        {bg:'#1e293b',border:'#475569',text:'#94a3b8'},
+};
+
+function gstyle(genre){
+  return GENRE_STYLE[genre] || GENRE_STYLE['default'];
+}
+
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+let MOVIES  = [];
+let ALL_CAST= [];
+let selGenres = new Set();
+let selCast   = [];
+let loaded    = false;
+
+// ═══════════════════════════════════════════════════
+//  LOAD DATA
+// ═══════════════════════════════════════════════════
+async function loadData(){
+  document.getElementById('results').innerHTML =
+    `<div class="state-box"><div class="state-icon">⏳</div><p>Loading 3,652 movies…</p></div>`;
+  try {
+    const res = await fetch('rec_data.json');
+    MOVIES = await res.json();
+
+    // Build cast index — all unique names across top-5 per film
+    const castSet = new Set();
+    MOVIES.forEach(m => (m.ca||[]).forEach(a => castSet.add(a)));
+    ALL_CAST = [...castSet].sort();
+
+    loaded = true;
+    buildGenreChips();
+    document.getElementById('results').innerHTML =
+      `<div class="state-box"><div class="state-icon">🎬</div><p>Select at least one genre and click <strong>Find movies</strong></p></div>`;
+  } catch(e){
+    document.getElementById('results').innerHTML =
+      `<div class="state-box"><div class="state-icon">⚠️</div>
+       <p><strong>Could not load rec_data.json.</strong><br>
+       Make sure <code>rec_data.json</code> is in the same folder as this HTML file.</p></div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  GENRE CHIPS
+// ═══════════════════════════════════════════════════
+function buildGenreChips(){
+  const allGenres = [...new Set(MOVIES.flatMap(m=>m.g))].sort();
+  const wrap = document.getElementById('genre-checkboxes');
+  wrap.innerHTML = allGenres.map(g=>{
+    const s = gstyle(g);
+    return `<button class="genre-chip" id="gc-${g.replace(/ /g,'_')}"
+      onclick="toggleGenre('${g}')"
+      style="padding:5px 12px;border-radius:14px;border:1px solid ${s.border};
+             background:${s.bg}22;color:${s.text};font-size:.76rem;font-weight:600;
+             cursor:pointer;transition:all .15s;opacity:.55">${g}</button>`;
+  }).join('');
+}
+
+function toggleGenre(g){
+  const id = 'gc-'+g.replace(/ /g,'_');
+  const btn = document.getElementById(id);
+  if(selGenres.has(g)){
+    selGenres.delete(g);
+    const s = gstyle(g);
+    btn.style.opacity = '.55';
+    btn.style.background = s.bg+'22';
+  } else {
+    selGenres.add(g);
+    const s = gstyle(g);
+    btn.style.opacity = '1';
+    btn.style.background = s.bg;
+    btn.style.boxShadow = `0 0 0 1px ${s.border}`;
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  CAST SEARCH
+// ═══════════════════════════════════════════════════
+let ddIdx = -1;
+
+function onCastInput(){
+  const q = document.getElementById('cast-input').value.trim().toLowerCase();
+  const dd = document.getElementById('cast-dropdown');
+  if(!q || q.length < 2){ dd.classList.remove('open'); return; }
+  const matches = ALL_CAST.filter(a=>a.toLowerCase().includes(q)).slice(0,10);
+  if(!matches.length){ dd.classList.remove('open'); return; }
+  dd.innerHTML = matches.map((a,i)=>{
+    const hi = a.replace(new RegExp(q,'gi'), m=>`<mark>${m}</mark>`);
+    return `<div class="cast-opt" onclick="addCast('${a.replace(/'/g,"\\'")}',this)" data-idx="${i}">${hi}</div>`;
+  }).join('');
+  dd.classList.add('open');
+  ddIdx = -1;
+}
+
+function onCastKey(e){
+  const dd = document.getElementById('cast-dropdown');
+  const opts = dd.querySelectorAll('.cast-opt');
+  if(e.key==='ArrowDown'){ ddIdx=Math.min(ddIdx+1,opts.length-1); highlightDD(opts); e.preventDefault(); }
+  else if(e.key==='ArrowUp'){ ddIdx=Math.max(ddIdx-1,0); highlightDD(opts); e.preventDefault(); }
+  else if(e.key==='Enter' && ddIdx>=0){ opts[ddIdx]?.click(); e.preventDefault(); }
+  else if(e.key==='Escape'){ dd.classList.remove('open'); }
+}
+
+function highlightDD(opts){
+  opts.forEach((o,i)=>o.style.background = i===ddIdx?'#2d2d44':'');
+}
+
+function addCast(name){
+  if(!selCast.includes(name) && selCast.length < 6){
+    selCast.push(name);
+    renderCastTags();
+  }
+  document.getElementById('cast-input').value = '';
+  document.getElementById('cast-dropdown').classList.remove('open');
+}
+
+function removeCast(name){
+  selCast = selCast.filter(a=>a!==name);
+  renderCastTags();
+}
+
+function renderCastTags(){
+  document.getElementById('cast-tags').innerHTML = selCast.map(a=>
+    `<span class="cast-tag">${a}
+       <button onclick="removeCast('${a.replace(/'/g,"\\'")}')">✕</button>
+     </span>`
+  ).join('');
+}
+
+// Close dropdown on outside click
+document.addEventListener('click', e=>{
+  if(!document.getElementById('cast-wrap').contains(e.target))
+    document.getElementById('cast-dropdown').classList.remove('open');
+});
+
+// ═══════════════════════════════════════════════════
+//  RECOMMENDATION ENGINE
+// ═══════════════════════════════════════════════════
+function score(movie, genres, cast){
+  let s = 0;
+  const mg = new Set(movie.g||[]);
+
+  // Genre score: +3 per exact match
+  let genreMatches = 0;
+  genres.forEach(g=>{ if(mg.has(g)){ s+=3; genreMatches++; } });
+
+  // If no genre matches at all, skip this film
+  if(genreMatches === 0 && genres.length > 0) return null;
+
+  // Cast score: +5 per matching actor
+  const mc = new Set(movie.ca||[]);
+  const castMatches = [];
+  cast.forEach(a=>{ if(mc.has(a)){ s+=5; castMatches.push(a); } });
+
+  // Rating bonus: +0 to +2
+  const ra = movie.ra || 0;
+  if(ra >= 9)      s += 2;
+  else if(ra >= 8) s += 1.5;
+  else if(ra >= 7) s += 1;
+
+  // Popularity bonus: +0 to +1 (log-normalised vote count)
+  const vc = movie.vc || 0;
+  if(vc > 5000) s += 1;
+  else if(vc > 1000) s += 0.5;
+
+  return { score: s, genreMatches, castMatches };
+}
+
+function recommend(){
+  if(!loaded){
+    document.getElementById('results-meta').textContent = 'Still loading data…';
+    return;
+  }
+
+  const genres   = [...selGenres];
+  const cast     = selCast;
+  const minRa    = parseFloat(document.getElementById('min-rating').value) || 0;
+  const fromYear = parseInt(document.getElementById('from-year').value) || 0;
+  const topN     = parseInt(document.getElementById('top-n').value) || 12;
+
+  if(genres.length === 0){
+    document.getElementById('results-meta').textContent = '⚠️ Pick at least one genre';
+    return;
+  }
+
+  // Score all movies
+  let scored = [];
+  MOVIES.forEach(m=>{
+    if((m.ra||0) < minRa) return;
+    if(fromYear && parseInt(m.yr||0) < fromYear) return;
+    const r = score(m, genres, cast);
+    if(r === null) return;
+    scored.push({m, ...r});
+  });
+
+  // Sort: cast matches first, then by score, then by rating
+  scored.sort((a,b)=>{
+    if(b.castMatches.length !== a.castMatches.length) return b.castMatches.length - a.castMatches.length;
+    if(b.score !== a.score) return b.score - a.score;
+    return (b.m.ra||0) - (a.m.ra||0);
+  });
+
+  const top = scored.slice(0, topN);
+  const maxScore = top[0]?.score || 1;
+
+  document.getElementById('results-meta').textContent =
+    `${scored.length.toLocaleString()} films matched · showing top ${top.length}`;
+
+  if(!top.length){
+    document.getElementById('results').innerHTML =
+      `<div class="state-box"><div class="state-icon">🤷</div>
+       <p>No films matched. Try loosening the rating or year filter.</p></div>`;
+    return;
+  }
+
+  document.getElementById('results').innerHTML =
+    `<div class="results-grid">${top.map((r,i)=>renderCard(r,i,maxScore)).join('')}</div>`;
+}
+
+function renderCard({m, score: s, genreMatches, castMatches}, rank, maxScore){
+  const tierClass = s >= maxScore*0.75 ? 'score-high' : s >= maxScore*0.4 ? 'score-mid' : 'score-low';
+  const pct = (s/maxScore*100).toFixed(0);
+
+  const genrePills = (m.g||[]).map(g=>{
+    const st = gstyle(g);
+    const isMatch = selGenres.has(g);
+    return `<span class="mc-genre-pill" style="background:${st.bg};border-color:${st.border};color:${st.text};${isMatch?'font-weight:800':'opacity:.65'}">${g}</span>`;
+  }).join('');
+
+  // Cast — highlight matched actors
+  const castNames = (m.ca||[]).map(a=>{
+    const matched = castMatches.includes(a);
+    return matched ? `<span class="match-name">★ ${a}</span>` : a;
+  });
+  const castLine = castNames.length ? castNames.join(', ') : '—';
+
+  // Match badges
+  const badges = [
+    ...(castMatches.map(a=>`<span class="match-badge mb-cast">🎭 ${a}</span>`)),
+    genreMatches > 1 ? `<span class="match-badge mb-genre">+${genreMatches} genres</span>` : '',
+  ].filter(Boolean).join('');
+
+  const ov = m.ov ? m.ov.replace(/</g,'&lt;').replace(/>/g,'&gt;') : '';
+  const tl = m.tl ? `<em style="color:#64748b;font-size:.78rem">"${m.tl.replace(/</g,'&lt;')}"</em>` : '';
+
+  return `
+  <div class="movie-card ${tierClass}" title="${m.t}">
+    <span class="mc-score">${pct}%</span>
+    <div class="mc-year">${m.yr||'?'}</div>
+    <div class="mc-title">${m.t}</div>
+    ${m.di ? `<div class="mc-director">🎬 ${m.di}</div>` : ''}
+    <div class="mc-genres">${genrePills}</div>
+    ${badges ? `<div class="match-row">${badges}</div>` : ''}
+    ${tl}
+    <div class="mc-cast"><span>Cast:</span> ${castLine}</div>
+    <div class="mc-footer">
+      <span class="mc-rating">★ ${(m.ra||0).toFixed(1)}</span>
+      <span class="mc-votes">${m.vc >= 1000 ? (m.vc/1000).toFixed(1)+'K' : m.vc} votes</span>
+      ${ov ? `<button class="mc-ov-btn" onclick="toggleOv(this)">synopsis ▾</button>` : ''}
+    </div>
+    ${ov ? `<div class="mc-overview">${ov}</div>` : ''}
+  </div>`;
+}
+
+function toggleOv(btn){
+  const ov = btn.closest('.movie-card').querySelector('.mc-overview');
+  const open = ov.style.display === 'block';
+  ov.style.display = open ? 'none' : 'block';
+  btn.textContent  = open ? 'synopsis ▾' : 'synopsis ▴';
+}
+
+function clearAll(){
+  selGenres.clear();
+  selCast = [];
+  document.querySelectorAll('.genre-chip').forEach(b=>{
+    const g = b.textContent;
+    const s = gstyle(g);
+    b.style.opacity = '.55';
+    b.style.background = s.bg+'22';
+    b.style.boxShadow = '';
+  });
+  renderCastTags();
+  document.getElementById('cast-input').value = '';
+  document.getElementById('results-meta').textContent = '';
+  document.getElementById('results').innerHTML =
+    `<div class="state-box"><div class="state-icon">🎬</div>
+     <p>Select at least one genre and click <strong>Find movies</strong></p></div>`;
+}
+
+// ═══════════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════════
+loadData();
+</script>
+</body>
+</html>

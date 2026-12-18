@@ -1,0 +1,39 @@
+{
+  "before": {
+    "rows": 4803,
+    "missing_homepage": 3091,
+    "missing_tagline": 844,
+    "missing_overview": 3,
+    "missing_runtime": 2,
+    "missing_release": 1,
+    "budget_zero": 1037,
+    "revenue_zero": 1427,
+    "budget_tiny": 32,
+    "revenue_tiny": 22,
+    "runtime_zero": 35,
+    "runtime_gt300": 1,
+    "vote_zero_count": 62,
+    "vote_avg_zero": 63,
+    "dup_rows": 0,
+    "dup_titles": 3,
+    "status_non_released": 8
+  },
+  "after": {
+    "rows": 4803,
+    "missing_homepage": 0,
+    "missing_tagline": 0,
+    "missing_overview": 0,
+    "missing_runtime": 37,
+    "missing_release": 1,
+    "budget_nan": 1037,
+    "revenue_nan": 1427,
+    "budget_tiny": 0,
+    "revenue_tiny": 0,
+    "runtime_nan": 37,
+    "runtime_zero": 0,
+    "vote_avg_nan": 62,
+    "dup_rows": 0
+  },
+  "tiny_b_count": 32,
+  "tiny_r_count": 22
+}

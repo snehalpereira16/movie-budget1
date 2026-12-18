@@ -1,0 +1,147 @@
+
+  <!-- ══ DATA CLEANING SECTION ═══════════════════════════════════════════ -->
+  <div class="section-title" id="data-cleaning">🧹 Data Cleaning</div>
+
+  <div class="cln-intro-box">
+    <p>A systematic audit was performed on all 22 columns across <strong>4,803 rows</strong>.
+    Eight distinct data quality issues were identified and resolved.
+    No rows were dropped — all corrections were made in-place through targeted transformations.
+    The table below documents every issue found, the action taken, and the before/after count.</p>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="cln-sum-row">
+    <div class="cln-sum-card" style="border-left:4px solid #b45309;background:#fef9c3;">
+  <div class="cln-sum-icon">🔢</div>
+  <div class="cln-sum-num" style="color:#b45309;">8</div>
+  <div class="cln-sum-lbl">Issues Found</div>
+</div>
+    <div class="cln-sum-card" style="border-left:4px solid #065f46;background:#d1fae5;">
+  <div class="cln-sum-icon">✅</div>
+  <div class="cln-sum-num" style="color:#065f46;">8</div>
+  <div class="cln-sum-lbl">Issues Resolved</div>
+</div>
+    <div class="cln-sum-card" style="border-left:4px solid #6b7280;background:#f3f4f6;">
+  <div class="cln-sum-icon">🗑️</div>
+  <div class="cln-sum-num" style="color:#6b7280;">0</div>
+  <div class="cln-sum-lbl">Rows Dropped</div>
+</div>
+    <div class="cln-sum-card" style="border-left:4px solid #1d4ed8;background:#dbeafe;">
+  <div class="cln-sum-icon">📋</div>
+  <div class="cln-sum-num" style="color:#1d4ed8;">4,803</div>
+  <div class="cln-sum-lbl">Rows Retained</div>
+</div>
+  </div>
+
+  <!-- Main cleaning table -->
+  <div class="cln-table-wrap">
+    <table class="cln-table">
+      <thead>
+        <tr>
+          <th style="width:36px;">#</th>
+          <th style="width:160px;">Column(s)</th>
+          <th style="width:230px;">Issue Found</th>
+          <th>Action Taken</th>
+          <th style="width:160px;">Before → After</th>
+          <th style="width:90px;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td class="cln-num">1</td>
+          <td><code>release_date</code></td>
+          <td>Stored as plain text string; 1 row had an unparseable / missing date.</td>
+          <td>Converted to <code>datetime64</code> using <code>pd.to_datetime(errors='coerce')</code>. Extracted <code>release_year</code> as a new integer column. The 1 unparseable entry becomes <code>NaT</code>.</td>
+          <td><span class="chg-before">str / 1 missing</span> <span class="chg-arrow" style="color:#dc2626;">→</span> <span class="chg-after">datetime64 / 1 NaT</span></td>
+          <td><span class="cpill" style="background:#d1fae5;color:#065f46;">Fixed</span></td>
+        </tr>
+
+        <tr class="cln-row-alt">
+          <td class="cln-num">2</td>
+          <td><code>budget</code></td>
+          <td><strong>1,037</strong> movies have budget = 0. These are truly unknown values, not zero-budget productions.</td>
+          <td>Replaced 0 with <code>NaN</code> so they are excluded from financial averages and comparisons rather than pulling figures down.</td>
+          <td><span class="chg-before">1,037 zeros</span> <span class="chg-arrow" style="color:#dc2626;">→</span> <span class="chg-after">1,037 NaN</span></td>
+          <td><span class="cpill" style="background:#d1fae5;color:#065f46;">Fixed</span></td>
+        </tr>
+
+        <tr>
+          <td class="cln-num">3</td>
+          <td><code>revenue</code></td>
+          <td><strong>1,427</strong> movies have revenue = 0. Same pattern — data not available, not zero gross.</td>
+          <td>Replaced 0 with <code>NaN</code> for the same reason as budget.</td>
+          <td><span class="chg-before">1,427 zeros</span> <span class="chg-arrow" style="color:#dc2626;">→</span> <span class="chg-after">1,427 NaN</span></td>
+          <td><span class="cpill" style="background:#d1fae5;color:#065f46;">Fixed</span></td>
+        </tr>
+
+        <tr class="cln-row-alt">
+          <td class="cln-num">4</td>
+          <td><code>budget</code> &amp; <code>revenue</code></td>
+          <td><strong>32 budget</strong> and <strong>22 revenue</strong> values were &gt; 0 but &lt; $1,000. These are almost certainly entered in <em>millions</em> (e.g. $25 meaning $25 M).</td>
+          <td>Multiplied all values in range (0, 1 000) by 1,000,000 to restore to full dollar amounts.</td>
+          <td><span class="chg-before">32 tiny budgets</span> <span class="chg-arrow" style="color:#dc2626;">→</span> <span class="chg-after">0 tiny budgets</span><br/>
+              <span class="chg-before">22 tiny revenues</span> <span class="chg-arrow" style="color:#dc2626;">→</span> <span class="chg-after">0 tiny revenues</span></td>
+          <td><span class="cpill" style="background:#d1fae5;color:#065f46;">Fixed</span></td>
+        </tr>
+
+        <tr>
+          <td class="cln-num">5</td>
+          <td><code>runtime</code></td>
+          <td><strong>35</strong> movies have runtime = 0 min, which is physically impossible for a released film. Additionally 2 rows had a missing runtime.</td>
+          <td>Replaced runtime = 0 with <code>NaN</code>. Combined with pre-existing 2 missing values, total NaN runtime becomes 37.</td>
+          <td><span class="chg-before">35 zeros + 2 NaN</span> <span class="chg-arrow" style="color:#dc2626;">→</span> <span class="chg-after">0 zeros + 37 NaN</span></td>
+          <td><span class="cpill" style="background:#d1fae5;color:#065f46;">Fixed</span></td>
+        </tr>
+
+        <tr class="cln-row-alt">
+          <td class="cln-num">6</td>
+          <td><code>vote_average</code></td>
+          <td><strong>62</strong> movies have <code>vote_count = 0</code>, meaning no one ever voted. Their <code>vote_average</code> of 0.0 is a default placeholder, not a real rating.</td>
+          <td>Set <code>vote_average</code> to <code>NaN</code> for all rows where <code>vote_count = 0</code>, so they are excluded from rating statistics.</td>
+          <td><span class="chg-before">63 false zeros</span> <span class="chg-arrow" style="color:#dc2626;">→</span> <span class="chg-after">62 NaN</span></td>
+          <td><span class="cpill" style="background:#d1fae5;color:#065f46;">Fixed</span></td>
+        </tr>
+
+        <tr>
+          <td class="cln-num">7</td>
+          <td><code>overview</code>, <code>tagline</code>, <code>homepage</code></td>
+          <td><strong>3</strong> missing overviews, <strong>844</strong> missing taglines, and <strong>3,091</strong> missing homepages. These are optional descriptive fields.</td>
+          <td>Filled all three with an empty string <code>""</code> rather than <code>NaN</code> so string operations (search, display) work without null-checks.</td>
+          <td><span class="chg-before">3 / 844 / 3,091 NaN</span> <span class="chg-arrow" style="color:#dc2626;">→</span> <span class="chg-after">0 / 0 / 0 NaN</span></td>
+          <td><span class="cpill" style="background:#d1fae5;color:#065f46;">Fixed</span></td>
+        </tr>
+
+        <tr class="cln-row-alt">
+          <td class="cln-num">8</td>
+          <td><code>title</code></td>
+          <td><strong>3 duplicate titles</strong>: <em>Batman</em> (1966 &amp; 1989), <em>Out of the Blue</em> (1980 &amp; 2006), <em>The Host</em> (2006 &amp; 2013). Each has a different <code>id</code> and release year.</td>
+          <td>Kept all rows — these are genuinely different movies that share a title. No deduplication needed; <code>id</code> uniquely identifies each record.</td>
+          <td><span class="chg-before">3 duplicate titles</span> <span class="chg-arrow" style="color:#dc2626;">→</span> <span class="chg-after">3 duplicate titles (retained)</span></td>
+          <td><span class="cpill" style="background:#fef3c7;color:#92400e;">Kept / Noted</span></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Columns with no issues -->
+  <div class="cln-clean-box">
+    <strong>✔ Columns with no issues:</strong>
+    <span class="cln-col-chip">id</span>
+    <span class="cln-col-chip">original_language</span>
+    <span class="cln-col-chip">original_title</span>
+    <span class="cln-col-chip">popularity</span>
+    <span class="cln-col-chip">production_companies</span>
+    <span class="cln-col-chip">production_countries</span>
+    <span class="cln-col-chip">spoken_languages</span>
+    <span class="cln-col-chip">status</span>
+    <span class="cln-col-chip">genres</span>
+    <span class="cln-col-chip">keywords</span>
+    <span class="cln-col-chip">vote_count</span>
+    <span class="cln-col-chip">cast</span>
+    <span class="cln-col-chip">crew</span>
+    — no transformation required.
+  </div>
+
+  <!-- ══ END DATA CLEANING ════════════════════════════════════════════════ -->

@@ -1,0 +1,304 @@
+
+  <!-- ══ ABOUT DATA SECTION ══════════════════════════════════════════════ -->
+  <div class="section-title" id="about-data">📋 About the Data</div>
+
+  <div class="about-desc-box">
+    <p><strong>Dataset: TMDB 5000 Movie Dataset</strong></p>
+    <p style="margin-top:6px;">This dataset contains metadata for <strong>4,803 movies</strong> sourced from
+    <em>The Movie Database (TMDB)</em>, one of the world's largest community-built movie and TV databases.
+    The data covers films released between <strong>1916 and 2017</strong> and includes two joined files:
+    <code>tmdb_5000_movies.csv</code> (movie attributes) and <code>tmdb_5000_credits.csv</code> (cast &amp; crew).
+    It is widely used for recommendation systems, NLP, and exploratory data analysis.
+    After merging, the combined dataset has <strong>22 columns</strong> spanning financial figures,
+    audience ratings, genre metadata, production details, and people information.</p>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend-row">
+    <span class="legend-chip" style="background:#ede9fe;color:#6d28d9;">&#9632; Unique ID</span>
+    <span class="legend-chip" style="background:#e0f2fe;color:#0369a1;">&#9632; Numerical</span>
+    <span class="legend-chip" style="background:#d1fae5;color:#065f46;">&#9632; Categorical</span>
+    <span style="font-size:0.8rem;color:#9ca3af;margin-left:8px;">First 7 rows fixed · scroll to see more</span>
+  </div>
+
+  <!-- Data table: fixed top 7 rows + scrollable remainder -->
+  <div class="data-table-wrap">
+    <div class="data-table-scroll">
+      <!-- Fixed 7 rows -->
+      <table class="data-preview-table">
+        <thead>
+          <tr><th>
+  <div class="col-name">budget</div>
+  <div class="col-badge" style="background:#e0f2fe;color:#0369a1;">Numerical</div>
+</th>
+<th>
+  <div class="col-name">genres</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">homepage</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">id</div>
+  <div class="col-badge" style="background:#ede9fe;color:#6d28d9;">Unique ID</div>
+</th>
+<th>
+  <div class="col-name">keywords</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">original_language</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">original_title</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">overview</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">popularity</div>
+  <div class="col-badge" style="background:#e0f2fe;color:#0369a1;">Numerical</div>
+</th>
+<th>
+  <div class="col-name">production_companies</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">production_countries</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">release_date</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">revenue</div>
+  <div class="col-badge" style="background:#e0f2fe;color:#0369a1;">Numerical</div>
+</th>
+<th>
+  <div class="col-name">runtime</div>
+  <div class="col-badge" style="background:#e0f2fe;color:#0369a1;">Numerical</div>
+</th>
+<th>
+  <div class="col-name">spoken_languages</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">status</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">tagline</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">title</div>
+  <div class="col-badge" style="background:#ede9fe;color:#6d28d9;">Unique ID</div>
+</th>
+<th>
+  <div class="col-name">vote_average</div>
+  <div class="col-badge" style="background:#e0f2fe;color:#0369a1;">Numerical</div>
+</th>
+<th>
+  <div class="col-name">vote_count</div>
+  <div class="col-badge" style="background:#e0f2fe;color:#0369a1;">Numerical</div>
+</th>
+<th>
+  <div class="col-name">cast</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+<th>
+  <div class="col-name">crew</div>
+  <div class="col-badge" style="background:#d1fae5;color:#065f46;">Categorical</div>
+</th>
+</tr>
+        </thead>
+        <tbody>
+          <tr><td class="cell-numerical">237000000</td><td class="cell-categorical">[{&quot;id&quot;: 28, &quot;name&quot;: &quot;Action&quot;}, {&quot;id&quot;: 12, &quot;name&quot;: &quot;Adve…</td><td class="cell-categorical">http://www.avatarmovie.com/</td><td class="cell-unique">19995</td><td class="cell-categorical">[{&quot;id&quot;: 1463, &quot;name&quot;: &quot;culture clash&quot;}, {&quot;id&quot;: 2964, &quot;n…</td><td class="cell-categorical">en</td><td class="cell-categorical">Avatar</td><td class="cell-categorical">In the 22nd century, a paraplegic Marine is dispatched …</td><td class="cell-numerical">150.437577</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Ingenious Film Partners&quot;, &quot;id&quot;: 289}, {&quot;name…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2009-12-10</td><td class="cell-numerical">2787965087</td><td class="cell-numerical">162.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}, {&quot;iso_639_1&quot;: …</td><td class="cell-categorical">Released</td><td class="cell-categorical">Enter the World of Pandora.</td><td class="cell-unique">Avatar</td><td class="cell-numerical">7.2</td><td class="cell-numerical">11800</td><td class="cell-categorical">[{&quot;cast_id&quot;: 242, &quot;character&quot;: &quot;Jake Sully&quot;, &quot;credit_id…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe48009251416c750aca23&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">300000000</td><td class="cell-categorical">[{&quot;id&quot;: 12, &quot;name&quot;: &quot;Adventure&quot;}, {&quot;id&quot;: 14, &quot;name&quot;: &quot;F…</td><td class="cell-categorical">http://disney.go.com/disneypictures/pirates/</td><td class="cell-unique">285</td><td class="cell-categorical">[{&quot;id&quot;: 270, &quot;name&quot;: &quot;ocean&quot;}, {&quot;id&quot;: 726, &quot;name&quot;: &quot;dru…</td><td class="cell-categorical">en</td><td class="cell-categorical">Pirates of the Caribbean: At World&#x27;s End</td><td class="cell-categorical">Captain Barbossa, long believed to be dead, has come ba…</td><td class="cell-numerical">139.082615</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Walt Disney Pictures&quot;, &quot;id&quot;: 2}, {&quot;name&quot;: &quot;J…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2007-05-19</td><td class="cell-numerical">961000000</td><td class="cell-numerical">169.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">At the end of the world, the adventure begins.</td><td class="cell-unique">Pirates of the Caribbean: At World&#x27;s End</td><td class="cell-numerical">6.9</td><td class="cell-numerical">4500</td><td class="cell-categorical">[{&quot;cast_id&quot;: 4, &quot;character&quot;: &quot;Captain Jack Sparrow&quot;, &quot;c…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe4232c3a36847f800b579&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">245000000</td><td class="cell-categorical">[{&quot;id&quot;: 28, &quot;name&quot;: &quot;Action&quot;}, {&quot;id&quot;: 12, &quot;name&quot;: &quot;Adve…</td><td class="cell-categorical">http://www.sonypictures.com/movies/spectre/</td><td class="cell-unique">206647</td><td class="cell-categorical">[{&quot;id&quot;: 470, &quot;name&quot;: &quot;spy&quot;}, {&quot;id&quot;: 818, &quot;name&quot;: &quot;based…</td><td class="cell-categorical">en</td><td class="cell-categorical">Spectre</td><td class="cell-categorical">A cryptic message from Bond’s past sends him on a trail…</td><td class="cell-numerical">107.376788</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Columbia Pictures&quot;, &quot;id&quot;: 5}, {&quot;name&quot;: &quot;Danj…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;GB&quot;, &quot;name&quot;: &quot;United Kingdom&quot;}, {&quot;iso_…</td><td class="cell-categorical">2015-10-26</td><td class="cell-numerical">880674609</td><td class="cell-numerical">148.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;fr&quot;, &quot;name&quot;: &quot;Fran\u00e7ais&quot;}, {&quot;iso_63…</td><td class="cell-categorical">Released</td><td class="cell-categorical">A Plan No One Escapes</td><td class="cell-unique">Spectre</td><td class="cell-numerical">6.3</td><td class="cell-numerical">4466</td><td class="cell-categorical">[{&quot;cast_id&quot;: 1, &quot;character&quot;: &quot;James Bond&quot;, &quot;credit_id&quot;:…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;54805967c3a36829b5002c41&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">250000000</td><td class="cell-categorical">[{&quot;id&quot;: 28, &quot;name&quot;: &quot;Action&quot;}, {&quot;id&quot;: 80, &quot;name&quot;: &quot;Crim…</td><td class="cell-categorical">http://www.thedarkknightrises.com/</td><td class="cell-unique">49026</td><td class="cell-categorical">[{&quot;id&quot;: 849, &quot;name&quot;: &quot;dc comics&quot;}, {&quot;id&quot;: 853, &quot;name&quot;: …</td><td class="cell-categorical">en</td><td class="cell-categorical">The Dark Knight Rises</td><td class="cell-categorical">Following the death of District Attorney Harvey Dent, B…</td><td class="cell-numerical">112.31295</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Legendary Pictures&quot;, &quot;id&quot;: 923}, {&quot;name&quot;: &quot;W…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2012-07-16</td><td class="cell-numerical">1084939099</td><td class="cell-numerical">165.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">The Legend Ends</td><td class="cell-unique">The Dark Knight Rises</td><td class="cell-numerical">7.6</td><td class="cell-numerical">9106</td><td class="cell-categorical">[{&quot;cast_id&quot;: 2, &quot;character&quot;: &quot;Bruce Wayne / Batman&quot;, &quot;c…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe4781c3a36847f81398c3&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">260000000</td><td class="cell-categorical">[{&quot;id&quot;: 28, &quot;name&quot;: &quot;Action&quot;}, {&quot;id&quot;: 12, &quot;name&quot;: &quot;Adve…</td><td class="cell-categorical">http://movies.disney.com/john-carter</td><td class="cell-unique">49529</td><td class="cell-categorical">[{&quot;id&quot;: 818, &quot;name&quot;: &quot;based on novel&quot;}, {&quot;id&quot;: 839, &quot;na…</td><td class="cell-categorical">en</td><td class="cell-categorical">John Carter</td><td class="cell-categorical">John Carter is a war-weary, former military captain who…</td><td class="cell-numerical">43.926995</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Walt Disney Pictures&quot;, &quot;id&quot;: 2}]</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2012-03-07</td><td class="cell-numerical">284139100</td><td class="cell-numerical">132.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">Lost in our world, found in another.</td><td class="cell-unique">John Carter</td><td class="cell-numerical">6.1</td><td class="cell-numerical">2124</td><td class="cell-categorical">[{&quot;cast_id&quot;: 5, &quot;character&quot;: &quot;John Carter&quot;, &quot;credit_id&quot;…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe479ac3a36847f813eaa3&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">258000000</td><td class="cell-categorical">[{&quot;id&quot;: 14, &quot;name&quot;: &quot;Fantasy&quot;}, {&quot;id&quot;: 28, &quot;name&quot;: &quot;Act…</td><td class="cell-categorical">http://www.sonypictures.com/movies/spider-man3/</td><td class="cell-unique">559</td><td class="cell-categorical">[{&quot;id&quot;: 851, &quot;name&quot;: &quot;dual identity&quot;}, {&quot;id&quot;: 1453, &quot;na…</td><td class="cell-categorical">en</td><td class="cell-categorical">Spider-Man 3</td><td class="cell-categorical">The seemingly invincible Spider-Man goes up against an …</td><td class="cell-numerical">115.699814</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Columbia Pictures&quot;, &quot;id&quot;: 5}, {&quot;name&quot;: &quot;Laur…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2007-05-01</td><td class="cell-numerical">890871626</td><td class="cell-numerical">139.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}, {&quot;iso_639_1&quot;: …</td><td class="cell-categorical">Released</td><td class="cell-categorical">The battle within.</td><td class="cell-unique">Spider-Man 3</td><td class="cell-numerical">5.9</td><td class="cell-numerical">3576</td><td class="cell-categorical">[{&quot;cast_id&quot;: 30, &quot;character&quot;: &quot;Peter Parker / Spider-Ma…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe4252c3a36847f80151a5&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">260000000</td><td class="cell-categorical">[{&quot;id&quot;: 16, &quot;name&quot;: &quot;Animation&quot;}, {&quot;id&quot;: 10751, &quot;name&quot;:…</td><td class="cell-categorical">http://disney.go.com/disneypictures/tangled/</td><td class="cell-unique">38757</td><td class="cell-categorical">[{&quot;id&quot;: 1562, &quot;name&quot;: &quot;hostage&quot;}, {&quot;id&quot;: 2343, &quot;name&quot;: …</td><td class="cell-categorical">en</td><td class="cell-categorical">Tangled</td><td class="cell-categorical">When the kingdom&#x27;s most wanted-and most charming-bandit…</td><td class="cell-numerical">48.681969</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Walt Disney Pictures&quot;, &quot;id&quot;: 2}, {&quot;name&quot;: &quot;W…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2010-11-24</td><td class="cell-numerical">591794936</td><td class="cell-numerical">100.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">They&#x27;re taking adventure to new lengths.</td><td class="cell-unique">Tangled</td><td class="cell-numerical">7.4</td><td class="cell-numerical">3330</td><td class="cell-categorical">[{&quot;cast_id&quot;: 34, &quot;character&quot;: &quot;Flynn Rider (voice)&quot;, &quot;c…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe46db9251416c91062101&quot;, &quot;department&quot;…</td></tr>
+
+        </tbody>
+      </table>
+      <!-- Scrollable remaining rows -->
+      <div class="scroll-tbody-wrap">
+        <table class="data-preview-table">
+          <tbody>
+            <tr><td class="cell-numerical">280000000</td><td class="cell-categorical">[{&quot;id&quot;: 28, &quot;name&quot;: &quot;Action&quot;}, {&quot;id&quot;: 12, &quot;name&quot;: &quot;Adve…</td><td class="cell-categorical">http://marvel.com/movies/movie/193/avengers_age_of_ultr…</td><td class="cell-unique">99861</td><td class="cell-categorical">[{&quot;id&quot;: 8828, &quot;name&quot;: &quot;marvel comic&quot;}, {&quot;id&quot;: 9663, &quot;na…</td><td class="cell-categorical">en</td><td class="cell-categorical">Avengers: Age of Ultron</td><td class="cell-categorical">When Tony Stark tries to jumpstart a dormant peacekeepi…</td><td class="cell-numerical">134.279229</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Marvel Studios&quot;, &quot;id&quot;: 420}, {&quot;name&quot;: &quot;Prime…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2015-04-22</td><td class="cell-numerical">1405403694</td><td class="cell-numerical">141.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">A New Age Has Come.</td><td class="cell-unique">Avengers: Age of Ultron</td><td class="cell-numerical">7.3</td><td class="cell-numerical">6767</td><td class="cell-categorical">[{&quot;cast_id&quot;: 76, &quot;character&quot;: &quot;Tony Stark / Iron Man&quot;, …</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;55d5f7d4c3a3683e7e0016eb&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">250000000</td><td class="cell-categorical">[{&quot;id&quot;: 12, &quot;name&quot;: &quot;Adventure&quot;}, {&quot;id&quot;: 14, &quot;name&quot;: &quot;F…</td><td class="cell-categorical">http://harrypotter.warnerbros.com/harrypotterandthehalf…</td><td class="cell-unique">767</td><td class="cell-categorical">[{&quot;id&quot;: 616, &quot;name&quot;: &quot;witch&quot;}, {&quot;id&quot;: 2343, &quot;name&quot;: &quot;ma…</td><td class="cell-categorical">en</td><td class="cell-categorical">Harry Potter and the Half-Blood Prince</td><td class="cell-categorical">As Harry begins his sixth year at Hogwarts, he discover…</td><td class="cell-numerical">98.885637</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Warner Bros.&quot;, &quot;id&quot;: 6194}, {&quot;name&quot;: &quot;Heyday…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;GB&quot;, &quot;name&quot;: &quot;United Kingdom&quot;}, {&quot;iso_…</td><td class="cell-categorical">2009-07-07</td><td class="cell-numerical">933959197</td><td class="cell-numerical">153.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">Dark Secrets Revealed</td><td class="cell-unique">Harry Potter and the Half-Blood Prince</td><td class="cell-numerical">7.4</td><td class="cell-numerical">5293</td><td class="cell-categorical">[{&quot;cast_id&quot;: 3, &quot;character&quot;: &quot;Harry Potter&quot;, &quot;credit_id…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe4273c3a36847f801fab1&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">250000000</td><td class="cell-categorical">[{&quot;id&quot;: 28, &quot;name&quot;: &quot;Action&quot;}, {&quot;id&quot;: 12, &quot;name&quot;: &quot;Adve…</td><td class="cell-categorical">http://www.batmanvsupermandawnofjustice.com/</td><td class="cell-unique">209112</td><td class="cell-categorical">[{&quot;id&quot;: 849, &quot;name&quot;: &quot;dc comics&quot;}, {&quot;id&quot;: 7002, &quot;name&quot;:…</td><td class="cell-categorical">en</td><td class="cell-categorical">Batman v Superman: Dawn of Justice</td><td class="cell-categorical">Fearing the actions of a god-like Super Hero left unche…</td><td class="cell-numerical">155.790452</td><td class="cell-categorical">[{&quot;name&quot;: &quot;DC Comics&quot;, &quot;id&quot;: 429}, {&quot;name&quot;: &quot;Atlas Ente…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2016-03-23</td><td class="cell-numerical">873260194</td><td class="cell-numerical">151.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">Justice or revenge</td><td class="cell-unique">Batman v Superman: Dawn of Justice</td><td class="cell-numerical">5.7</td><td class="cell-numerical">7004</td><td class="cell-categorical">[{&quot;cast_id&quot;: 18, &quot;character&quot;: &quot;Bruce Wayne / Batman&quot;, &quot;…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;553bf23692514135c8002886&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">270000000</td><td class="cell-categorical">[{&quot;id&quot;: 12, &quot;name&quot;: &quot;Adventure&quot;}, {&quot;id&quot;: 14, &quot;name&quot;: &quot;F…</td><td class="cell-categorical">http://www.superman.com</td><td class="cell-unique">1452</td><td class="cell-categorical">[{&quot;id&quot;: 83, &quot;name&quot;: &quot;saving the world&quot;}, {&quot;id&quot;: 849, &quot;n…</td><td class="cell-categorical">en</td><td class="cell-categorical">Superman Returns</td><td class="cell-categorical">Superman returns to discover his 5-year absence has all…</td><td class="cell-numerical">57.925623</td><td class="cell-categorical">[{&quot;name&quot;: &quot;DC Comics&quot;, &quot;id&quot;: 429}, {&quot;name&quot;: &quot;Legendary …</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2006-06-28</td><td class="cell-numerical">391081192</td><td class="cell-numerical">154.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}, {&quot;iso_639_1&quot;: …</td><td class="cell-categorical">Released</td><td class="cell-categorical">nan</td><td class="cell-unique">Superman Returns</td><td class="cell-numerical">5.4</td><td class="cell-numerical">1400</td><td class="cell-categorical">[{&quot;cast_id&quot;: 3, &quot;character&quot;: &quot;Superman / Clark Kent&quot;, &quot;…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;553bef6a9251416874003c8f&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">200000000</td><td class="cell-categorical">[{&quot;id&quot;: 12, &quot;name&quot;: &quot;Adventure&quot;}, {&quot;id&quot;: 28, &quot;name&quot;: &quot;A…</td><td class="cell-categorical">http://www.mgm.com/view/movie/234/Quantum-of-Solace/</td><td class="cell-unique">10764</td><td class="cell-categorical">[{&quot;id&quot;: 627, &quot;name&quot;: &quot;killing&quot;}, {&quot;id&quot;: 1568, &quot;name&quot;: &quot;…</td><td class="cell-categorical">en</td><td class="cell-categorical">Quantum of Solace</td><td class="cell-categorical">Quantum of Solace continues the adventures of James Bon…</td><td class="cell-numerical">107.928811</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Eon Productions&quot;, &quot;id&quot;: 7576}]</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;GB&quot;, &quot;name&quot;: &quot;United Kingdom&quot;}, {&quot;iso_…</td><td class="cell-categorical">2008-10-30</td><td class="cell-numerical">586090727</td><td class="cell-numerical">106.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}, {&quot;iso_639_1&quot;: …</td><td class="cell-categorical">Released</td><td class="cell-categorical">For love, for hate, for justice, for revenge.</td><td class="cell-unique">Quantum of Solace</td><td class="cell-numerical">6.1</td><td class="cell-numerical">2965</td><td class="cell-categorical">[{&quot;cast_id&quot;: 1, &quot;character&quot;: &quot;James Bond&quot;, &quot;credit_id&quot;:…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe43b29251416c7501aa63&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">200000000</td><td class="cell-categorical">[{&quot;id&quot;: 12, &quot;name&quot;: &quot;Adventure&quot;}, {&quot;id&quot;: 14, &quot;name&quot;: &quot;F…</td><td class="cell-categorical">http://disney.go.com/disneypictures/pirates/</td><td class="cell-unique">58</td><td class="cell-categorical">[{&quot;id&quot;: 616, &quot;name&quot;: &quot;witch&quot;}, {&quot;id&quot;: 663, &quot;name&quot;: &quot;for…</td><td class="cell-categorical">en</td><td class="cell-categorical">Pirates of the Caribbean: Dead Man&#x27;s Chest</td><td class="cell-categorical">Captain Jack Sparrow works his way out of a blood debt …</td><td class="cell-numerical">145.847379</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Walt Disney Pictures&quot;, &quot;id&quot;: 2}, {&quot;name&quot;: &quot;J…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;JM&quot;, &quot;name&quot;: &quot;Jamaica&quot;}, {&quot;iso_3166_1&quot;…</td><td class="cell-categorical">2006-06-20</td><td class="cell-numerical">1065659812</td><td class="cell-numerical">151.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}, {&quot;iso_639_1&quot;: …</td><td class="cell-categorical">Released</td><td class="cell-categorical">Jack is back!</td><td class="cell-unique">Pirates of the Caribbean: Dead Man&#x27;s Chest</td><td class="cell-numerical">7.0</td><td class="cell-numerical">5246</td><td class="cell-categorical">[{&quot;cast_id&quot;: 37, &quot;character&quot;: &quot;Captain Jack Sparrow&quot;, &quot;…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe4211c3a36847f8001873&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">255000000</td><td class="cell-categorical">[{&quot;id&quot;: 28, &quot;name&quot;: &quot;Action&quot;}, {&quot;id&quot;: 12, &quot;name&quot;: &quot;Adve…</td><td class="cell-categorical">http://disney.go.com/the-lone-ranger/</td><td class="cell-unique">57201</td><td class="cell-categorical">[{&quot;id&quot;: 1556, &quot;name&quot;: &quot;texas&quot;}, {&quot;id&quot;: 2673, &quot;name&quot;: &quot;h…</td><td class="cell-categorical">en</td><td class="cell-categorical">The Lone Ranger</td><td class="cell-categorical">The Texas Rangers chase down a gang of outlaws led by B…</td><td class="cell-numerical">49.046956</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Walt Disney Pictures&quot;, &quot;id&quot;: 2}, {&quot;name&quot;: &quot;J…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2013-07-03</td><td class="cell-numerical">89289910</td><td class="cell-numerical">149.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">Never Take Off the Mask</td><td class="cell-unique">The Lone Ranger</td><td class="cell-numerical">5.9</td><td class="cell-numerical">2311</td><td class="cell-categorical">[{&quot;cast_id&quot;: 4, &quot;character&quot;: &quot;Tonto&quot;, &quot;credit_id&quot;: &quot;52f…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe4928c3a36847f818be95&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">225000000</td><td class="cell-categorical">[{&quot;id&quot;: 28, &quot;name&quot;: &quot;Action&quot;}, {&quot;id&quot;: 12, &quot;name&quot;: &quot;Adve…</td><td class="cell-categorical">http://www.manofsteel.com/</td><td class="cell-unique">49521</td><td class="cell-categorical">[{&quot;id&quot;: 83, &quot;name&quot;: &quot;saving the world&quot;}, {&quot;id&quot;: 849, &quot;n…</td><td class="cell-categorical">en</td><td class="cell-categorical">Man of Steel</td><td class="cell-categorical">A young boy learns that he has extraordinary powers and…</td><td class="cell-numerical">99.398009</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Legendary Pictures&quot;, &quot;id&quot;: 923}, {&quot;name&quot;: &quot;W…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;GB&quot;, &quot;name&quot;: &quot;United Kingdom&quot;}, {&quot;iso_…</td><td class="cell-categorical">2013-06-12</td><td class="cell-numerical">662845518</td><td class="cell-numerical">143.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">You will believe that a man can fly.</td><td class="cell-unique">Man of Steel</td><td class="cell-numerical">6.5</td><td class="cell-numerical">6359</td><td class="cell-categorical">[{&quot;cast_id&quot;: 2, &quot;character&quot;: &quot;Clark Kent / Kal-El&quot;, &quot;cr…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe4799c3a36847f813e667&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">225000000</td><td class="cell-categorical">[{&quot;id&quot;: 12, &quot;name&quot;: &quot;Adventure&quot;}, {&quot;id&quot;: 10751, &quot;name&quot;:…</td><td class="cell-categorical">nan</td><td class="cell-unique">2454</td><td class="cell-categorical">[{&quot;id&quot;: 818, &quot;name&quot;: &quot;based on novel&quot;}, {&quot;id&quot;: 855, &quot;na…</td><td class="cell-categorical">en</td><td class="cell-categorical">The Chronicles of Narnia: Prince Caspian</td><td class="cell-categorical">One year after their incredible adventures in the Lion,…</td><td class="cell-numerical">53.978602</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Walt Disney&quot;, &quot;id&quot;: 5888}, {&quot;name&quot;: &quot;Walden …</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;CZ&quot;, &quot;name&quot;: &quot;Czech Republic&quot;}, {&quot;iso_…</td><td class="cell-categorical">2008-05-15</td><td class="cell-numerical">419651413</td><td class="cell-numerical">150.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">Hope has a new face.</td><td class="cell-unique">The Chronicles of Narnia: Prince Caspian</td><td class="cell-numerical">6.3</td><td class="cell-numerical">1630</td><td class="cell-categorical">[{&quot;cast_id&quot;: 1, &quot;character&quot;: &quot;Prince Caspian&quot;, &quot;credit_…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;55a239e69251412979002e8b&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">220000000</td><td class="cell-categorical">[{&quot;id&quot;: 878, &quot;name&quot;: &quot;Science Fiction&quot;}, {&quot;id&quot;: 28, &quot;na…</td><td class="cell-categorical">http://marvel.com/avengers_movie/</td><td class="cell-unique">24428</td><td class="cell-categorical">[{&quot;id&quot;: 242, &quot;name&quot;: &quot;new york&quot;}, {&quot;id&quot;: 5539, &quot;name&quot;: …</td><td class="cell-categorical">en</td><td class="cell-categorical">The Avengers</td><td class="cell-categorical">When an unexpected enemy emerges and threatens global s…</td><td class="cell-numerical">144.448633</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Paramount Pictures&quot;, &quot;id&quot;: 4}, {&quot;name&quot;: &quot;Mar…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2012-04-25</td><td class="cell-numerical">1519557910</td><td class="cell-numerical">143.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">Some assembly required.</td><td class="cell-unique">The Avengers</td><td class="cell-numerical">7.4</td><td class="cell-numerical">11776</td><td class="cell-categorical">[{&quot;cast_id&quot;: 46, &quot;character&quot;: &quot;Tony Stark / Iron Man&quot;, …</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe4495c3a368484e02b1cf&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">380000000</td><td class="cell-categorical">[{&quot;id&quot;: 12, &quot;name&quot;: &quot;Adventure&quot;}, {&quot;id&quot;: 28, &quot;name&quot;: &quot;A…</td><td class="cell-categorical">http://disney.go.com/pirates/index-on-stranger-tides.ht…</td><td class="cell-unique">1865</td><td class="cell-categorical">[{&quot;id&quot;: 658, &quot;name&quot;: &quot;sea&quot;}, {&quot;id&quot;: 1316, &quot;name&quot;: &quot;capt…</td><td class="cell-categorical">en</td><td class="cell-categorical">Pirates of the Caribbean: On Stranger Tides</td><td class="cell-categorical">Captain Jack Sparrow crosses paths with a woman from hi…</td><td class="cell-numerical">135.413856</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Walt Disney Pictures&quot;, &quot;id&quot;: 2}, {&quot;name&quot;: &quot;J…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2011-05-14</td><td class="cell-numerical">1045713802</td><td class="cell-numerical">136.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}, {&quot;iso_639_1&quot;: …</td><td class="cell-categorical">Released</td><td class="cell-categorical">Live Forever Or Die Trying.</td><td class="cell-unique">Pirates of the Caribbean: On Stranger Tides</td><td class="cell-numerical">6.4</td><td class="cell-numerical">4948</td><td class="cell-categorical">[{&quot;cast_id&quot;: 15, &quot;character&quot;: &quot;Captain Jack Sparrow&quot;, &quot;…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;566b4f54c3a3683f56005151&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">225000000</td><td class="cell-categorical">[{&quot;id&quot;: 28, &quot;name&quot;: &quot;Action&quot;}, {&quot;id&quot;: 35, &quot;name&quot;: &quot;Come…</td><td class="cell-categorical">http://www.sonypictures.com/movies/meninblack3/</td><td class="cell-unique">41154</td><td class="cell-categorical">[{&quot;id&quot;: 4379, &quot;name&quot;: &quot;time travel&quot;}, {&quot;id&quot;: 5455, &quot;nam…</td><td class="cell-categorical">en</td><td class="cell-categorical">Men in Black 3</td><td class="cell-categorical">Agents J (Will Smith) and K (Tommy Lee Jones) are back.…</td><td class="cell-numerical">52.035179</td><td class="cell-categorical">[{&quot;name&quot;: &quot;Amblin Entertainment&quot;, &quot;id&quot;: 56}, {&quot;name&quot;: &quot;…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;US&quot;, &quot;name&quot;: &quot;United States of America…</td><td class="cell-categorical">2012-05-23</td><td class="cell-numerical">624026776</td><td class="cell-numerical">106.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">They are back... in time.</td><td class="cell-unique">Men in Black 3</td><td class="cell-numerical">6.2</td><td class="cell-numerical">4160</td><td class="cell-categorical">[{&quot;cast_id&quot;: 4, &quot;character&quot;: &quot;Agent J&quot;, &quot;credit_id&quot;: &quot;5…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;52fe45b7c3a36847f80d68c7&quot;, &quot;department&quot;…</td></tr>
+<tr><td class="cell-numerical">250000000</td><td class="cell-categorical">[{&quot;id&quot;: 28, &quot;name&quot;: &quot;Action&quot;}, {&quot;id&quot;: 12, &quot;name&quot;: &quot;Adve…</td><td class="cell-categorical">http://www.thehobbit.com/</td><td class="cell-unique">122917</td><td class="cell-categorical">[{&quot;id&quot;: 417, &quot;name&quot;: &quot;corruption&quot;}, {&quot;id&quot;: 603, &quot;name&quot;:…</td><td class="cell-categorical">en</td><td class="cell-categorical">The Hobbit: The Battle of the Five Armies</td><td class="cell-categorical">Immediately after the events of The Desolation of Smaug…</td><td class="cell-numerical">120.965743</td><td class="cell-categorical">[{&quot;name&quot;: &quot;WingNut Films&quot;, &quot;id&quot;: 11}, {&quot;name&quot;: &quot;New Lin…</td><td class="cell-categorical">[{&quot;iso_3166_1&quot;: &quot;NZ&quot;, &quot;name&quot;: &quot;New Zealand&quot;}, {&quot;iso_316…</td><td class="cell-categorical">2014-12-10</td><td class="cell-numerical">956019788</td><td class="cell-numerical">144.0</td><td class="cell-categorical">[{&quot;iso_639_1&quot;: &quot;en&quot;, &quot;name&quot;: &quot;English&quot;}]</td><td class="cell-categorical">Released</td><td class="cell-categorical">Witness the defining chapter of the Middle-Earth saga</td><td class="cell-unique">The Hobbit: The Battle of the Five Armies</td><td class="cell-numerical">7.1</td><td class="cell-numerical">4760</td><td class="cell-categorical">[{&quot;cast_id&quot;: 10, &quot;character&quot;: &quot;Bilbo Baggins&quot;, &quot;credit_…</td><td class="cell-categorical">[{&quot;credit_id&quot;: &quot;548ad49a9251414fa20011ab&quot;, &quot;department&quot;…</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Column descriptions -->
+  <div class="section-title" style="font-size:1.05rem;margin-top:36px;">🗂 Column Reference</div>
+  <div class="col-ref-wrap">
+    <table class="col-ref-table">
+      <thead>
+        <tr>
+          <th style="width:160px;">Column</th>
+          <th style="width:110px;">Type</th>
+          <th style="width:90px;">Dtype</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+  <td><strong>budget</strong></td>
+  <td><span class="badge" style="background:#e0f2fe;color:#0369a1;">Numerical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">int64</td>
+  <td style="color:#374151;">Production budget of the movie in US dollars.</td>
+</tr>
+<tr>
+  <td><strong>genres</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">List of genres the movie belongs to (JSON array).</td>
+</tr>
+<tr>
+  <td><strong>homepage</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Official website URL of the movie, if available.</td>
+</tr>
+<tr>
+  <td><strong>id</strong></td>
+  <td><span class="badge" style="background:#ede9fe;color:#6d28d9;">Unique ID</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">int64</td>
+  <td style="color:#374151;">Unique TMDB identifier for each movie.</td>
+</tr>
+<tr>
+  <td><strong>keywords</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Thematic keywords associated with the movie (JSON array).</td>
+</tr>
+<tr>
+  <td><strong>original_language</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">ISO 639-1 language code of the original production language.</td>
+</tr>
+<tr>
+  <td><strong>original_title</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Title of the movie in its original language.</td>
+</tr>
+<tr>
+  <td><strong>overview</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Short plot synopsis / description of the movie.</td>
+</tr>
+<tr>
+  <td><strong>popularity</strong></td>
+  <td><span class="badge" style="background:#e0f2fe;color:#0369a1;">Numerical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">float64</td>
+  <td style="color:#374151;">TMDB popularity score based on views, votes, and engagement.</td>
+</tr>
+<tr>
+  <td><strong>production_companies</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Studios and companies that produced the movie (JSON array).</td>
+</tr>
+<tr>
+  <td><strong>production_countries</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Countries where the movie was produced (JSON array).</td>
+</tr>
+<tr>
+  <td><strong>release_date</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Official theatrical release date (YYYY-MM-DD).</td>
+</tr>
+<tr>
+  <td><strong>revenue</strong></td>
+  <td><span class="badge" style="background:#e0f2fe;color:#0369a1;">Numerical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">int64</td>
+  <td style="color:#374151;">Total worldwide box-office revenue in US dollars.</td>
+</tr>
+<tr>
+  <td><strong>runtime</strong></td>
+  <td><span class="badge" style="background:#e0f2fe;color:#0369a1;">Numerical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">float64</td>
+  <td style="color:#374151;">Total runtime of the movie in minutes.</td>
+</tr>
+<tr>
+  <td><strong>spoken_languages</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Languages spoken in the movie (JSON array).</td>
+</tr>
+<tr>
+  <td><strong>status</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Current release status: Released, Post Production, Rumored.</td>
+</tr>
+<tr>
+  <td><strong>tagline</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Official marketing tagline or slogan of the movie.</td>
+</tr>
+<tr>
+  <td><strong>title</strong></td>
+  <td><span class="badge" style="background:#ede9fe;color:#6d28d9;">Unique ID</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">English display title of the movie.</td>
+</tr>
+<tr>
+  <td><strong>vote_average</strong></td>
+  <td><span class="badge" style="background:#e0f2fe;color:#0369a1;">Numerical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">float64</td>
+  <td style="color:#374151;">Mean audience rating on TMDB, on a scale from 0 to 10.</td>
+</tr>
+<tr>
+  <td><strong>vote_count</strong></td>
+  <td><span class="badge" style="background:#e0f2fe;color:#0369a1;">Numerical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">int64</td>
+  <td style="color:#374151;">Total number of user votes cast on TMDB.</td>
+</tr>
+<tr>
+  <td><strong>cast</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Top-billed cast members with character names (JSON array).</td>
+</tr>
+<tr>
+  <td><strong>crew</strong></td>
+  <td><span class="badge" style="background:#d1fae5;color:#065f46;">Categorical</span></td>
+  <td style="color:#57606a;font-size:0.82rem;">str</td>
+  <td style="color:#374151;">Key crew members including director and writers (JSON array).</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <!-- ══ END ABOUT DATA ═══════════════════════════════════════════════════ -->

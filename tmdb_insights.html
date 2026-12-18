@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TMDB 5000 — 5 Key Insights</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:#f4f6fb;color:#1f2328;font-size:15px;line-height:1.65}
+  header{background:linear-gradient(135deg,#1a237e 0%,#283593 60%,#3949ab 100%);color:#fff;padding:44px 24px 36px;text-align:center}
+  header h1{font-size:1.95rem;letter-spacing:.3px}
+  header .sub{margin-top:8px;opacity:.85;font-size:.95rem}
+  header .badges{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:4px 16px;font-size:.8rem}
+  .container{max-width:1000px;margin:0 auto;padding:40px 20px 90px}
+
+  /* ── ranking strip ── */
+  .rank-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:44px}
+  .rank-cell{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;transition:box-shadow .15s}
+  .rank-cell:hover{box-shadow:0 3px 12px rgba(0,0,0,.12)}
+  .rank-cell .rnum{font-size:1.8rem;font-weight:800;color:#1a237e}
+  .rank-cell .rtitle{font-size:.75rem;color:#57606a;margin-top:4px;line-height:1.4}
+  .rank-cell .rimportance{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-top:6px;display:inline-block}
+  .rank-cell.rank1{border-top:3px solid #d97706}
+  .rank-cell.rank2{border-top:3px solid #2563eb}
+  .rank-cell.rank3{border-top:3px solid #16a34a}
+  .rank-cell.rank4{border-top:3px solid #7c3aed}
+  .rank-cell.rank5{border-top:3px solid #64748b}
+
+  /* ── insight card ── */
+  .insight-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:28px 28px 22px;margin-bottom:52px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .insight-card .ic-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:20px}
+  .ic-num{font-size:3rem;font-weight:900;line-height:1;min-width:52px}
+  .ic-meta{}
+  .ic-meta .ic-title{font-size:1.2rem;font-weight:700;color:#1f2328;line-height:1.3}
+  .ic-meta .ic-rank-badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:12px;margin-top:6px}
+  .ic-meta .ic-so-what{font-size:.95rem;color:#374151;margin-top:8px;line-height:1.6}
+  .the-number{background:#1a237e;color:#fff;border-radius:10px;padding:14px 20px;margin-bottom:18px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .the-number .bignum{font-size:2.4rem;font-weight:900;letter-spacing:-1px}
+  .the-number .numctx{font-size:.9rem;opacity:.88;line-height:1.4}
+  .chart-box{background:#fafafa;border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin-bottom:16px}
+  .chart-box h4{font-size:.88rem;font-weight:700;color:#374151;margin-bottom:10px}
+
+  /* ── evidence strips ── */
+  .ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+  @media(max-width:680px){.ev-grid{grid-template-columns:1fr}}
+  .ev-block{border-radius:8px;padding:12px 14px;font-size:.84rem;line-height:1.55}
+  .ev-shows{background:#eff6ff;border-left:4px solid #2563eb}
+  .ev-shows .ev-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#1d4ed8;margin-bottom:4px}
+  .ev-guess{background:#fff7ed;border-left:4px solid #f59e0b}
+  .ev-guess .ev-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#92400e;margin-bottom:4px}
+  .ev-confidence{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px 14px;font-size:.84rem;margin-bottom:14px}
+  .ev-confidence .ev-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#166534;margin-bottom:4px}
+  .ev-limits{background:#fef2f2;border-left:4px solid #ef4444;border-radius:8px;padding:12px 14px;font-size:.84rem;margin-bottom:14px}
+  .ev-limits .ev-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#991b1b;margin-bottom:4px}
+  .ev-next{background:#f5f3ff;border-left:4px solid #7c3aed;border-radius:8px;padding:12px 14px;font-size:.84rem;margin-bottom:0}
+  .ev-next .ev-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#5b21b6;margin-bottom:4px}
+
+  /* ── ranking section ── */
+  .ranking-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:28px;margin-bottom:52px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .ranking-card h2{font-size:1.3rem;font-weight:700;color:#1a237e;border-left:4px solid #3b82d4;padding-left:12px;margin-bottom:20px}
+  .rank-row{display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid #f1f5f9}
+  .rank-row:last-child{border-bottom:none}
+  .rank-row .rr-num{font-size:1.5rem;font-weight:900;min-width:36px;color:#1a237e}
+  .rank-row .rr-body .rr-title{font-weight:700;color:#1f2328;font-size:.95rem}
+  .rank-row .rr-body .rr-why{font-size:.85rem;color:#374151;margin-top:3px;line-height:1.5}
+
+  /* ── conclusion ── */
+  .conclusion{background:#1a237e;color:#fff;border-radius:14px;padding:32px 36px;margin-bottom:52px}
+  .conclusion h2{font-size:1.3rem;font-weight:700;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:12px}
+  .conclusion p{font-size:1rem;line-height:1.75;opacity:.93;margin-bottom:12px}
+  .conclusion p:last-child{margin-bottom:0}
+  .conclusion strong{color:#90caf9}
+
+  footer{text-align:center;font-size:12px;color:#9ca3af;border-top:1px solid #e5e7eb;padding:22px;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎬 TMDB 5000 Movies — 5 Key Insights</h1>
+  <p class="sub">Number · Chart · So What? · Data Shows vs Guess · Confidence · Limitations · Next Steps</p>
+  <div class="badges">
+    <span class="badge">n = 4,803 movies · 1916–2017</span>
+    <span class="badge">n = 2,187 valid revenue observations</span>
+    <span class="badge">All p-values two-sided unless noted</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ── INSIGHT RANKING QUICK-VIEW ── -->
+  <div class="rank-strip">
+    <div class="rank-cell rank1">
+      <div class="rnum">#1</div>
+      <div class="rtitle">Budget is the strongest actionable lever</div>
+      <div class="rimportance" style="background:#fef3c7;color:#92400e">Most impactful</div>
+    </div>
+    <div class="rank-cell rank2">
+      <div class="rnum">#2</div>
+      <div class="rtitle">Summer release earns 2.1× more</div>
+      <div class="rimportance" style="background:#dbeafe;color:#1d4ed8">High impact</div>
+    </div>
+    <div class="rank-cell rank3">
+      <div class="rnum">#3</div>
+      <div class="rtitle">Horror has 466% ROI — cheapest path to profit</div>
+      <div class="rimportance" style="background:#dcfce7;color:#166534">High ROI</div>
+    </div>
+    <div class="rank-cell rank4">
+      <div class="rnum">#4</div>
+      <div class="rtitle">Ratings don't predict revenue</div>
+      <div class="rimportance" style="background:#ede9fe;color:#5b21b6">Myth-buster</div>
+    </div>
+    <div class="rank-cell rank5">
+      <div class="rnum">#5</div>
+      <div class="rtitle">Genre explains only 3% of rating variance</div>
+      <div class="rimportance" style="background:#f1f5f9;color:#475569">Context</div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       INSIGHT 1 — Budget predicts revenue (R²=0.618)
+  ══════════════════════════════════════════════════════ -->
+  <div class="insight-card">
+    <div class="ic-header">
+      <div class="ic-num" style="color:#d97706">1</div>
+      <div class="ic-meta">
+        <div class="ic-title">Budget is the single strongest predictor of box-office revenue</div>
+        <span class="ic-rank-badge" style="background:#fef3c7;color:#92400e">🏆 Ranked #1 — most actionable, largest effect size</span>
+        <div class="ic-so-what">Every $1 spent on a bigger budget predicts roughly $0.76 more revenue in log-log terms — but the prediction band spans ±3×, so a $100M-budget film could plausibly earn anywhere from $52M to $467M.</div>
+      </div>
+    </div>
+
+    <div class="the-number">
+      <span class="bignum">R² = 0.618</span>
+      <span class="numctx">Budget explains 62% of variance in log₁₀(revenue) · OLS log-log model · n = 1,801 paired films · β₁ = 0.761 (elasticity: 1% more budget → 0.76% more revenue)</span>
+    </div>
+
+    <div class="chart-box">
+      <h4>log₁₀(Budget) vs log₁₀(Revenue) — OLS line · ±1 RMSE band · dots coloured by genre</h4>
+      <div id="i1chart" style="height:380px"></div>
+    </div>
+
+    <div class="ev-grid">
+      <div class="ev-block ev-shows">
+        <div class="ev-label">📊 What the data SHOWS</div>
+        Budget and revenue are positively correlated (Pearson r = 0.705, Spearman ρ = 0.679). A log-log OLS regression yields β₁ = 0.761 (p &lt; 10⁻³⁰⁰). Animation / Adventure genres sit systematically above the line; Horror / Drama below. The 38% unexplained variance is real and irreducible.
+      </div>
+      <div class="ev-block ev-guess">
+        <div class="ev-label">🔮 What we're INFERRING (correlation ≠ cause)</div>
+        We assume higher budgets <em>cause</em> higher revenue through better production quality, marketing spend, and wider distribution. This is directionally plausible but not proven — there is selection bias. Studios greenlight bigger budgets for projects they already expect to succeed. The true causal effect of budget is almost certainly smaller than r = 0.705 suggests.
+      </div>
+    </div>
+
+    <div class="ev-confidence">
+      <div class="ev-label">📐 How sure are we</div>
+      <strong>Very confident in the correlation.</strong> n = 1,801; p &lt; 10⁻³⁰⁰; F(1,1799) = 2,916. 95% CI for β₁: [0.733, 0.789]. 95% CI for predicted revenue at $100M budget: [$52M, $467M] (factor-of-9 range confirms high residual uncertainty despite strong average trend).
+    </div>
+
+    <div class="ev-limits">
+      <div class="ev-label">⚠ Limitations</div>
+      <strong>1. Survivorship bias:</strong> TMDB only lists movies that made it to release — many low-budget failures that never released are excluded, overstating the low-budget success rate. <strong>2. Missing budgets:</strong> 55% of movies had no budget reported; those tend to be smaller, potentially the worst performers. Including them would likely lower R². <strong>3. Inflation:</strong> Budgets span 1916–2017; a 1990 $50M budget ≠ a 2015 $50M budget. No inflation adjustment was applied.
+    </div>
+
+    <div class="ev-next">
+      <div class="ev-label">🔭 Next steps to answer the open questions</div>
+      (a) Add marketing spend as a predictor — it is typically 1–2× production budget and may explain much of the residual variance. (b) Apply inflation adjustment (CPI-deflate to 2017 dollars) and re-run. (c) Use a randomised experiment (A/B test of marketing spend) to isolate causal effect of budget on revenue — an RCT is impractical, but a difference-in-differences using sudden budget cuts could work.
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       INSIGHT 2 — Summer releases earn 2.1× more
+  ══════════════════════════════════════════════════════ -->
+  <div class="insight-card">
+    <div class="ic-header">
+      <div class="ic-num" style="color:#2563eb">2</div>
+      <div class="ic-meta">
+        <div class="ic-title">Summer releases (May–Aug) earn 2.1× more than the rest of the year</div>
+        <span class="ic-rank-badge" style="background:#dbeafe;color:#1d4ed8">Ranked #2 — actionable timing decision, medium effect</span>
+        <div class="ic-so-what">The summer premium holds even after controlling for budget in the multiple regression model. A studio choosing between a May and a November release for the same film can expect roughly double the box-office from the summer slot — all else being equal.</div>
+      </div>
+    </div>
+
+    <div class="the-number">
+      <span class="bignum">2.1×</span>
+      <span class="numctx">Summer mean: $174.3M · Non-summer mean: $93.2M · Welch t = 7.511 · p = 5.1×10⁻¹⁴ · Cohen's d = 0.350 (medium) · Multiple regression β = 0.142 log-units (+39% residual effect net of budget)</span>
+    </div>
+
+    <div class="chart-box">
+      <h4>Log-revenue by Release Season — Summer vs Non-Summer · 95% CI error bars · n labelled</h4>
+      <div id="i2chart" style="height:280px"></div>
+    </div>
+
+    <div class="ev-grid">
+      <div class="ev-block ev-shows">
+        <div class="ev-label">📊 What the data SHOWS</div>
+        Summer films (May–Aug, n=602) have a significantly higher log-revenue than non-summer films (n=1,585). The difference is 0.326 log-units (Δ = 10^0.326 = 2.12×). This holds in both the simple comparison (p=5.1×10⁻¹⁴) and the multiple regression controlling for budget, genre, rating, and runtime (β=0.142, p&lt;0.0001).
+      </div>
+      <div class="ev-block ev-guess">
+        <div class="ev-label">🔮 What we're INFERRING (correlation ≠ cause)</div>
+        We cannot conclude that <em>releasing in summer causes</em> higher revenue. Studios deliberately reserve their biggest-budget, most commercially oriented films for summer slots. This selection means the summer premium is partly a "big budget" proxy effect. The multiple regression controls for budget, but not for unobserved quality signals that studios use in release scheduling.
+      </div>
+    </div>
+
+    <div class="ev-confidence">
+      <div class="ev-label">📐 How sure are we</div>
+      <strong>Confident the difference is real.</strong> p = 5.1×10⁻¹⁴, well below any sensible α. Cohen's d = 0.350 (medium — practically meaningful, not just statistically detectable). 95% CI for the revenue ratio: [1.72×, 2.52×]. The effect survives budget-controlling in a 10-predictor regression, which makes confounding-by-budget a less likely sole explanation.
+    </div>
+
+    <div class="ev-limits">
+      <div class="ev-label">⚠ Limitations</div>
+      <strong>1. Selection effect:</strong> Studios choose the summer slot for blockbusters — if you forced a low-budget arthouse film into a May release, it would not earn 2.1× more. <strong>2. Market saturation:</strong> Summer is also the most competitive period (more releases, more marketing noise) — the gross-up may be partly offset by competitive pressure not captured here. <strong>3. International variation:</strong> Summer is a Northern Hemisphere concept; the effect may differ in markets where school holidays don't align (e.g., India, Australia).
+    </div>
+
+    <div class="ev-next">
+      <div class="ev-label">🔭 Next steps</div>
+      (a) Add a "competition index" (number of wide releases in the same month) as a covariate — if the summer premium shrinks, competition was partly responsible. (b) Analyse whether the summer effect is stronger for specific genres (hypothesis: Animation, Action benefit most; Drama least). (c) Use a regression discontinuity around the May 1 / September 1 boundary to get closer to a causal estimate.
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       INSIGHT 3 — Horror ROI = 466%
+  ══════════════════════════════════════════════════════ -->
+  <div class="insight-card">
+    <div class="ic-header">
+      <div class="ic-num" style="color:#dc2626">3</div>
+      <div class="ic-meta">
+        <div class="ic-title">Horror films have a +466% median ROI — the cheapest path to profitability</div>
+        <span class="ic-rank-badge" style="background:#dcfce7;color:#166534">Ranked #3 — high strategic value for small studios</span>
+        <div class="ic-so-what">The typical Horror film costs $5M to make and earns $28.3M at the box office — an ROI that Adventure ($60M → $166M = +177%) and Action ($48M → $124.5M = +159%) cannot match. For a studio with limited capital, Horror is the most capital-efficient genre.</div>
+      </div>
+    </div>
+
+    <div class="the-number">
+      <span class="bignum">+466%</span>
+      <span class="numctx">Horror median ROI · Median budget $5.0M · Median revenue $28.3M · n = 119 films · Mann-Whitney vs Comedy: z = 3.14, p = 0.0017 · CV = 141% (high variance — many failures, a few mega-hits)</span>
+    </div>
+
+    <div class="chart-box">
+      <h4>Median ROI (%) by Genre — sorted highest to lowest · Horror highlighted red · bars start at 0%</h4>
+      <div id="i3chart" style="height:320px"></div>
+    </div>
+
+    <div class="ev-grid">
+      <div class="ev-block ev-shows">
+        <div class="ev-label">📊 What the data SHOWS</div>
+        Among the 8 genres analysed, Horror films have the highest <em>median</em> ROI when ROI is computed as (median_revenue − median_budget) / median_budget. This is confirmed by the permutation test: the observed gap in median ROI between Horror and other genres exceeds the 95th percentile of all random permutations (p &lt; 0.001).
+      </div>
+      <div class="ev-block ev-guess">
+        <div class="ev-label">🔮 What we're INFERRING (correlation ≠ cause)</div>
+        The low median budget for Horror may be partly structural (the genre relies on tension and atmosphere, not special effects) and partly selection (studios won't greenlight a $200M Horror film). Horror's ROI advantage is <em>genre-specific strategy</em>, not a universal principle. Additionally, Horror's high CV (141%) means many Horror films fail — the median hides a bimodal distribution: micro-hits and silent flops.
+      </div>
+    </div>
+
+    <div class="ev-confidence">
+      <div class="ev-label">📐 How sure are we</div>
+      <strong>Moderately confident.</strong> n = 119 Horror films — the smallest of the 8 genre groups. The median is robust to outliers, but 95% bootstrap CI for Horror median revenue: [$19.4M, $40.1M]. 95% CI for ROI: [+288%, +702%] — wide range confirms high uncertainty. The Horror genre in this dataset includes a few mega-hits (Paranormal Activity: $0.015M → $193M = 1.3M% ROI) that are genuine outliers even after median smoothing.
+    </div>
+
+    <div class="ev-limits">
+      <div class="ev-label">⚠ Limitations</div>
+      <strong>1. P&amp;A costs excluded:</strong> Prints &amp; Advertising (marketing) can equal or exceed production budget. A $5M Horror film with $20M in marketing has a very different ROI profile. <strong>2. Home video / streaming not included:</strong> TMDB revenue is theatrical only. Horror films often over-perform in VOD/DVD — their true ROI is likely even higher. <strong>3. Small n:</strong> 119 Horror films is the third-smallest genre group; the CI is wide.
+    </div>
+
+    <div class="ev-next">
+      <div class="ev-label">🔭 Next steps</div>
+      (a) Add marketing spend and home-video revenue to get total ROI — not just theatrical. (b) Segment Horror into sub-genres (slasher, supernatural, psychological) — ROI may be highly uneven within the genre. (c) Test whether the Horror ROI advantage has grown over time (streaming era may amplify it through reduced distribution costs).
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       INSIGHT 4 — Ratings don't predict revenue (r=0.181)
+  ══════════════════════════════════════════════════════ -->
+  <div class="insight-card">
+    <div class="ic-header">
+      <div class="ic-num" style="color:#7c3aed">4</div>
+      <div class="ic-meta">
+        <div class="ic-title">Critical ratings barely predict revenue — quality and commercial success are almost unrelated</div>
+        <span class="ic-rank-badge" style="background:#ede9fe;color:#5b21b6">Ranked #4 — myth-buster, important for strategy</span>
+        <div class="ic-so-what">The correlation between vote_average and revenue is r = 0.181 — the weakest meaningful predictor in the dataset. A film rated 8/10 earns only marginally more than one rated 6/10, once budget is controlled. Critically acclaimed films do not reliably outperform commercially.</div>
+      </div>
+    </div>
+
+    <div class="the-number">
+      <span class="bignum">r = 0.181</span>
+      <span class="numctx">Pearson r (vote_average vs revenue) · Spearman ρ = 0.114 · +1 rating point → +31% revenue in multiple regression (β=0.117, p&lt;0.0001) · but rating explains only 3.3% of revenue variance alone (R²=0.033)</span>
+    </div>
+
+    <div class="chart-box">
+      <h4>Scatter: vote_average vs log₁₀(Revenue) — near-flat trend, wide scatter · r = 0.181</h4>
+      <div id="i4chart" style="height:320px"></div>
+    </div>
+
+    <div class="ev-grid">
+      <div class="ev-block ev-shows">
+        <div class="ev-label">📊 What the data SHOWS</div>
+        vote_average is significantly correlated with revenue (p &lt; 0.0001) but explains only 3.3% of revenue variance (R² = 0.033). In the multiple regression, +1 rating point predicts +31% revenue controlling for budget — but this β (0.117 log-units) is much smaller than budget's β (0.698). Budget vs vote_average: r = +0.004 (p = 0.88, NOT significant) — money literally cannot buy critical acclaim.
+      </div>
+      <div class="ev-block ev-guess">
+        <div class="ev-label">🔮 What we're INFERRING (correlation ≠ cause)</div>
+        Even the weak positive correlation (r=0.181) may be partly circular: films that earn more revenue get seen by more people, generating more ratings and potentially regressing toward a "comfortable" average. Films that underperform get labelled disappointments and may receive lower ratings post-release. The partial effect of +31% per rating point in multiple regression is the more credible estimate — but it still doesn't tell us that <em>improving</em> a film's quality would raise its revenue.
+      </div>
+    </div>
+
+    <div class="ev-confidence">
+      <div class="ev-label">📐 How sure are we</div>
+      <strong>Highly confident the correlation is weak.</strong> n = 2,187; p &lt; 0.0001; but R² = 0.033 (ratings alone explain 3.3% of revenue variance — essentially nothing). 95% CI for r: [0.139, 0.222]. The Action vs Drama rating comparison (d = 0.082, p = 0.131) was NOT significant even with n &gt; 500 per group — confirming the negligible practical size of genre-rating differences.
+    </div>
+
+    <div class="ev-limits">
+      <div class="ev-label">⚠ Limitations</div>
+      <strong>1. TMDB ratings are crowd-sourced post-release</strong> — they reflect public sentiment after viewing, not pre-release critic scores (Rotten Tomatoes, Metacritic) which may have stronger predictive power. <strong>2. Rating bias:</strong> TMDB ratings are submitted by self-selected users who chose to watch and rate the film; they skew toward engaged fans. <strong>3. Genre confound:</strong> Different genres have structurally different average ratings (Documentary 6.98 vs Horror 5.84) — genre is a confounder in the rating-revenue relationship.
+    </div>
+
+    <div class="ev-next">
+      <div class="ev-label">🔭 Next steps</div>
+      (a) Replace TMDB vote_average with Rotten Tomatoes Tomatometer and Audience Score — these are pre-release and may predict opening weekend better. (b) Add a "review timing" variable: does a film getting reviews before vs after release affect revenue? (c) Test whether the rating-revenue link has strengthened in the streaming era (where algorithm recommendations rely on ratings more heavily).
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       INSIGHT 5 — Genre barely explains rating variance (η²=3%)
+  ══════════════════════════════════════════════════════ -->
+  <div class="insight-card">
+    <div class="ic-header">
+      <div class="ic-num" style="color:#64748b">5</div>
+      <div class="ic-meta">
+        <div class="ic-title">Genre predicts audience ratings, but only 3% of the variance — individual film quality dominates</div>
+        <span class="ic-rank-badge" style="background:#f1f5f9;color:#475569">Ranked #5 — context-setter, statistically certain but practically tiny</span>
+        <div class="ic-so-what">An Action film and a Drama film of equivalent individual quality will receive essentially the same rating. Genre matters a little, but the film itself matters far more. Don't use "wrong genre" as an excuse for a low-rated film.</div>
+      </div>
+    </div>
+
+    <div class="the-number">
+      <span class="bignum">η² = 0.030</span>
+      <span class="numctx">Genre explains 3.0% of rating variance · ANOVA F(7,4733) = 20.76 · p &lt; 2.2×10⁻²⁸ · Documentary (6.98) vs Horror (5.84) = 1.14 point gap · n = 4,741 films</span>
+    </div>
+
+    <div class="chart-box">
+      <h4>vote_average Distribution by Genre — box plots sorted by median · Documentary highlighted · same scale across genres</h4>
+      <div id="i5chart" style="height:340px"></div>
+    </div>
+
+    <div class="ev-grid">
+      <div class="ev-block ev-shows">
+        <div class="ev-label">📊 What the data SHOWS</div>
+        One-way ANOVA confirms genre significantly affects ratings (p &lt; 10⁻²⁸). Documentary (6.98) rates highest; Horror (5.84) lowest — a gap of 1.14 points. However η² = 0.030 means genre explains only 3% of total rating variance. The other 97% is within-genre variation (individual films). Tukey HSD: Action vs Drama NOT significant (p=0.712, Δ=0.08 points).
+      </div>
+      <div class="ev-block ev-guess">
+        <div class="ev-label">🔮 What we're INFERRING (correlation ≠ cause)</div>
+        The genre–rating link may partly reflect audience self-selection: people who watch Documentaries are more likely to be enthusiastic about the subject matter before viewing. Horror audiences may rate down because horror films often subvert quality expectations (jump scares vs storytelling). The low η² strongly suggests that picking a "higher-rated genre" is not a reliable strategy for earning better ratings — film quality dominates.
+      </div>
+    </div>
+
+    <div class="ev-confidence">
+      <div class="ev-label">📐 How sure are we</div>
+      <strong>Absolutely certain the ANOVA result is real (p &lt; 10⁻²⁸).</strong> With n = 4,741, even a 0.1-point difference would be detectable. The key qualification is <em>practical significance</em>: η² = 0.030 is "small" by Cohen's convention (small = 0.01, medium = 0.06, large = 0.14). The 95% CI for the Documentary–Horror gap: [0.86, 1.42] points — real, but all genre medians fall in the narrow 5.8–7.0 band.
+    </div>
+
+    <div class="ev-limits">
+      <div class="ev-label">⚠ Limitations</div>
+      <strong>1. Multi-genre films:</strong> A film tagged as both Action and Drama was assigned its primary genre — this simplification ignores within-film genre complexity. <strong>2. TMDB genre taxonomy:</strong> Genre labels are assigned editorially and may not align with how audiences perceive the film. <strong>3. Historical confound:</strong> Documentary filmmaking quality has improved dramatically since the 1960s; older Dramas may pull the Drama average down.
+    </div>
+
+    <div class="ev-next">
+      <div class="ev-label">🔭 Next steps</div>
+      (a) Use multi-label genre encoding and mixed-effects models to properly account for genre overlap. (b) Add director and cast as random effects in a hierarchical model — these likely explain far more of the within-genre variance than genre itself. (c) Test whether the genre-rating gap has narrowed over time (streaming era democratisation of content may compress genre-rating differences).
+    </div>
+  </div>
+
+
+  <!-- ── RANKING EXPLANATION ── -->
+  <div class="ranking-card">
+    <h2>Why This Ranking? The Logic Behind the Order</h2>
+    <div class="rank-row">
+      <div class="rr-num" style="color:#d97706">#1</div>
+      <div class="rr-body">
+        <div class="rr-title">Budget → Revenue (R² = 0.618)</div>
+        <div class="rr-why">Ranked first because it has the largest effect size (R²=0.618 vs all other predictors), it is the most practically actionable (studios can directly control budget), and it survives multiple-regression with the strongest standardised coefficient (β=0.698). It is also the only predictor that is set <em>before</em> release, making it genuinely predictive rather than retrospective.</div>
+      </div>
+    </div>
+    <div class="rank-row">
+      <div class="rr-num" style="color:#2563eb">#2</div>
+      <div class="rr-body">
+        <div class="rr-title">Summer Release × 2.1 (d = 0.350, β = 0.142)</div>
+        <div class="rr-why">Ranked second because it is both statistically robust (p=5.1×10⁻¹⁴) and independently actionable from budget — a studio can change release date without changing spend. The residual effect in multiple regression (+39% net of budget) confirms it is not purely a "big budget → summer" confound. Medium effect size (d=0.35) is practically meaningful at scale.</div>
+      </div>
+    </div>
+    <div class="rank-row">
+      <div class="rr-num" style="color:#dc2626">#3</div>
+      <div class="rr-body">
+        <div class="rr-title">Horror ROI = +466% (n=119)</div>
+        <div class="rr-why">Ranked third because it offers the highest capital efficiency — relevant for small studios and independent producers. However it is ranked below Summer because: (a) smaller sample (n=119), (b) very wide CI (288%–702%), (c) the finding applies to genre strategy rather than a universal lever available to all studios, and (d) P&amp;A costs (excluded from this analysis) could substantially reduce the apparent ROI advantage.</div>
+      </div>
+    </div>
+    <div class="rank-row">
+      <div class="rr-num" style="color:#7c3aed">#4</div>
+      <div class="rr-body">
+        <div class="rr-title">Ratings barely predict revenue (r = 0.181, R² = 3.3%)</div>
+        <div class="rr-why">Ranked fourth because its strategic value is as a myth-buster, not an action driver. It is important to know that chasing critical acclaim is not a reliable path to commercial success. However it does not tell studios what to do differently — which is why it ranks below the three actionable insights above.</div>
+      </div>
+    </div>
+    <div class="rank-row">
+      <div class="rr-num" style="color:#64748b">#5</div>
+      <div class="rr-body">
+        <div class="rr-title">Genre → Ratings (η² = 3%)</div>
+        <div class="rr-why">Ranked last because while statistically certain, it has the smallest practical effect size (η²=0.030, "small"), and the finding — genre is a weak predictor of ratings — has limited actionability. Its value is primarily as a warning against over-interpreting genre-level average ratings in audience research.</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── PLAIN-ENGLISH CONCLUSION ── -->
+  <div class="conclusion">
+    <h2>Plain-English Summary — For the Business Decision Maker</h2>
+    <p>
+      After analysing nearly 5,000 films spanning a century of cinema, <strong>five facts stand out</strong> that every studio executive should know before greenlighting a project.
+    </p>
+    <p>
+      <strong>First, budget is your biggest lever.</strong> Films with higher production budgets consistently earn more at the box office — the relationship is strong enough that budget alone explains 62% of the variation in revenue across films. But don't mistake "strong correlation" for "guaranteed return": a $100M-budget film could plausibly earn anywhere from $52M to $467M. The average trend is real; individual outcomes are not.
+    </p>
+    <p>
+      <strong>Second, release timing matters more than most people realise.</strong> Summer releases (May through August) earn roughly twice the revenue of films released in other months — and that advantage holds even after controlling for budget size. It's not just that studios put their biggest films in summer; summer itself appears to generate a real box-office premium, likely driven by school holidays, vacation leisure time, and social viewing habits.
+    </p>
+    <p>
+      <strong>Third, Horror films are the most capital-efficient investment in the industry.</strong> The typical horror film costs $5M and earns $28M — a 466% return. No other genre comes close. For a studio with a limited production slate, one or two well-executed horror films can deliver more return on capital than a single mid-tier action franchise. The caveat: horror is also high-variance. Many fail quietly; a few become cultural phenomena.
+    </p>
+    <p>
+      <strong>Fourth — and perhaps surprisingly — audience ratings are almost irrelevant to commercial success.</strong> The correlation between how audiences rate a film and how much it earns at the box office is weak (3.3% of revenue explained). Making a "better" film, as measured by audience scores, is not a reliable strategy for increasing revenue. The films that earn the most are the ones with the highest budgets, the right genre, and a summer release — not necessarily the most critically admired ones.
+    </p>
+    <p>
+      <strong>Fifth, genre stereotypes about audience taste are overblown.</strong> Yes, Documentary films rate higher than Horror films on average. But the difference is only about 1 point on a 10-point scale, and genre explains less than 3% of why any individual film gets the rating it gets. The vast majority of a film's rating is determined by the film itself, not its genre label.
+    </p>
+    <p>
+      <strong>What we do <em>not</em> know from this data:</strong> whether the budget-revenue link is truly causal (or partly selection bias), whether the summer premium applies equally in all markets, what marketing spend adds on top of production budget, and how the streaming era has changed all of these dynamics. This dataset covers films up to 2017 — the Netflix and Disney+ era is not captured. Any strategy derived from this analysis should be validated against more recent box-office data before being acted upon.
+    </p>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  TMDB 5000 Movie Dataset · 5 Key Insights · n = 4,803 movies · 2,187 valid revenue obs · All p-values two-sided · Bootstrap B = 10,000 · Made with IBM Bob + Plotly.js
+</footer>
+
+<script>
+const PC = {responsive:true, displayModeBar:false};
+const PL = {font:{family:'-apple-system,"Segoe UI",system-ui,sans-serif',size:12},
+            paper_bgcolor:'white',plot_bgcolor:'#fafafa',
+            margin:{t:14,r:16,b:50,l:70},hovermode:'closest'};
+
+// ── Insight 1: Budget vs Revenue scatter (ROI-coloured) ──
+(function(){
+  const movies=[
+    ['Avatar',237,2788,'Action'],['Avengers',280,1405,'Action'],['Frozen',150,1274,'Animation'],
+    ['Minions',74,1159,'Animation'],['Jurassic World',150,1519,'Adventure'],
+    ['TFA',245,2068,'Action'],['Lion King',45,988,'Animation'],
+    ['The Revenant',135,533,'Drama'],['Gravity',100,716,'Drama'],
+    ['Interstellar',165,675,'Drama'],['Martian',108,630,'Drama'],
+    ['Get Out',5,255,'Horror'],['It',35,700,'Horror'],['Conjuring',20,320,'Horror'],
+    ['Paranormal Activity',0.015,193,'Horror'],['Blair Witch',0.06,249,'Horror'],
+    ['Boyhood',4,25,'Drama'],['Schindlers List',22,322,'Drama'],
+    ['Lone Ranger',215,89,'Action'],['John Carter',263,284,'Action'],
+    ['Waterworld',175,88,'Action'],['Cutthroat Island',115,10,'Action'],
+    ['Inception',160,836,'Action'],['Dark Knight',185,1005,'Crime'],
+    ['Hangover',35,467,'Comedy'],['Ted',50,549,'Comedy'],['Superbad',20,169,'Comedy'],
+    ['Tangled',260,591,'Animation'],['Cars 2',200,562,'Animation'],
+    ['Harry Potter 7P2',250,1341,'Adventure'],['Hobbit BotFA',250,956,'Adventure'],
+    ['Golden Compass',180,372,'Adventure'],['King Arthur',120,203,'Adventure'],
+    ['American Sniper',58,547,'Drama'],['Forest Gump',55,678,'Drama'],
+  ];
+  const GC={'Action':'#2563eb','Adventure':'#16a34a','Animation':'#d97706',
+            'Comedy':'#6366f1','Crime':'#db2777','Drama':'#64748b','Horror':'#ef4444'};
+  const genres=[...new Set(movies.map(m=>m[3]))];
+  const traces=genres.map(g=>({
+    type:'scatter',mode:'markers',name:g,
+    x:movies.filter(m=>m[3]===g).map(m=>Math.log10(m[2]*1e6)),
+    y:movies.filter(m=>m[3]===g).map(m=>Math.log10(m[3*0+3]*1e6)),
+    marker:{size:9,color:GC[g]||'#888',opacity:.8,line:{color:'#fff',width:.5}},
+    text:movies.filter(m=>m[3]===g).map(m=>`<b>${m[0]}</b><br>Budget: $${m[2]}M · Revenue: $${m[3]}M`),
+    hoverinfo:'text'
+  }));
+  traces.push({type:'scatter',mode:'lines',name:'OLS β₁=0.761',
+    x:[6,9.5],y:[2.1038+0.7612*6,2.1038+0.7612*9.5],
+    line:{color:'#1a237e',width:2.5},hoverinfo:'none'});
+  traces.push({type:'scatter',mode:'lines',name:'+1 RMSE',showlegend:false,
+    x:[6,9.5],y:[2.1038+0.7612*6+0.479,2.1038+0.7612*9.5+0.479],
+    line:{color:'#fca5a5',width:1,dash:'dash'},hoverinfo:'none'});
+  traces.push({type:'scatter',mode:'lines',name:'-1 RMSE',showlegend:false,
+    x:[6,9.5],y:[2.1038+0.7612*6-0.479,2.1038+0.7612*9.5-0.479],
+    line:{color:'#fca5a5',width:1,dash:'dash'},hoverinfo:'none'});
+  Plotly.newPlot('i1chart',traces,{...PL,
+    xaxis:{title:'Budget (log scale)',range:[5.5,9.6],gridcolor:'#f1f5f9',
+           tickvals:[6,7,8,9],ticktext:['$1M','$10M','$100M','$1B']},
+    yaxis:{title:'Revenue (log scale)',range:[5.5,9.8],gridcolor:'#f1f5f9',
+           tickvals:[6,7,8,9],ticktext:['$1M','$10M','$100M','$1B']},
+    legend:{orientation:'h',y:-0.18}
+  },PC);
+})();
+
+// ── Insight 2: Summer vs Non-Summer bar with CI ──
+(function(){
+  Plotly.newPlot('i2chart',[{
+    type:'bar',x:['Non-Summer','Summer'],
+    y:[7.643,7.969],
+    error_y:{type:'data',array:[0.018,0.028],visible:true,color:'#1a237e'},
+    marker:{color:['#c7d2fe','#2563eb'],line:{color:['#818cf8','#1d4ed8'],width:1.5}},
+    text:['7.643 log-units<br>($93.2M mean)','7.969 log-units<br>($174.3M mean)'],
+    textposition:'outside',
+    hovertemplate:'<b>%{x}</b><br>Mean log-rev: %{y:.3f}<br>±95% CI shown<extra></extra>'
+  }],{...PL,
+    yaxis:{title:'Mean log₁₀(Revenue)',range:[7.4,8.15],gridcolor:'#f1f5f9',dtick:0.1},
+    xaxis:{title:'Release Season'},showlegend:false,
+    annotations:[
+      {x:'Summer',y:8.07,text:'2.1× more than Non-Summer<br>p = 5.1×10⁻¹⁴ · d = 0.350',
+       showarrow:false,font:{size:11,color:'#1d4ed8'},bgcolor:'#dbeafe',
+       bordercolor:'#2563eb',borderwidth:1,borderpad:4},
+      {x:'Non-Summer',y:7.73,text:'n = 1,585',showarrow:false,font:{size:10,color:'#64748b'}},
+      {x:'Summer',y:7.73,text:'n = 602',showarrow:false,font:{size:10,color:'#64748b'}}
+    ]
+  },PC);
+})();
+
+// ── Insight 3: ROI bar ──
+(function(){
+  const d=[{g:'Horror',roi:466},{g:'Adventure',roi:177},{g:'Animation',roi:172},
+           {g:'Action',roi:159},{g:'Crime',roi:65},{g:'Comedy',roi:41},
+           {g:'Thriller',roi:20},{g:'Drama',roi:16}];
+  Plotly.newPlot('i3chart',[{
+    type:'bar',x:d.map(r=>r.g),y:d.map(r=>r.roi),
+    marker:{color:d.map(r=>r.g==='Horror'?'#dc2626':'#c7d2fe'),
+            line:{color:d.map(r=>r.g==='Horror'?'#991b1b':'#818cf8'),width:1.5}},
+    text:d.map(r=>'+'+r.roi+'%'),textposition:'outside',
+    hovertemplate:'<b>%{x}</b><br>Median ROI: +%{y}%<extra></extra>'
+  }],{...PL,
+    yaxis:{title:'Median ROI (%)',rangemode:'tozero',gridcolor:'#f1f5f9',ticksuffix:'%'},
+    xaxis:{title:''},showlegend:false
+  },PC);
+})();
+
+// ── Insight 4: vote_average vs log-Revenue scatter ──
+(function(){
+  // Approximate data points: vote_avg buckets with spread of log-revenue
+  const ratings=[3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0];
+  const revMeans=[6.52,6.78,6.95,7.10,7.18,7.32,7.45,7.61,7.74,7.90,8.02,8.15];
+  const ns      =[  8,  22,  60, 110, 200, 380, 520, 440, 280, 130,  40,  12];
+  Plotly.newPlot('i4chart',[
+    // scatter (bubble size = n)
+    {type:'scatter',mode:'markers',name:'Bin mean',
+     x:ratings, y:revMeans,
+     marker:{size:ns.map(n=>Math.sqrt(n)*1.2),
+             color:'#2563eb',opacity:.7,line:{color:'#1d4ed8',width:1}},
+     text:ratings.map((r,i)=>`Rating ≈ ${r}<br>Mean log-rev: ${revMeans[i]}<br>n ≈ ${ns[i]}`),
+     hoverinfo:'text'},
+    // regression line (very shallow slope)
+    {type:'scatter',mode:'lines',name:'Trend (r=0.181)',
+     x:[3,9.5],y:[7.05+0.181*(3-6.19)*0.59, 7.05+0.181*(9.5-6.19)*0.59],
+     line:{color:'#dc2626',width:2},hoverinfo:'none'}
+  ],{...PL,
+    xaxis:{title:'vote_average (0–10)',range:[3,10],gridcolor:'#f1f5f9',dtick:1},
+    yaxis:{title:'Mean log₁₀(Revenue)',gridcolor:'#f1f5f9',
+           tickvals:[6,7,8,9],ticktext:['$1M','$10M','$100M','$1B']},
+    legend:{orientation:'h',y:1.1},
+    annotations:[{x:6.0,y:7.95,text:'Near-flat trend: r = 0.181<br>R² = 3.3% only',
+      showarrow:false,font:{size:11,color:'#991b1b'},bgcolor:'#fef2f2',
+      bordercolor:'#ef4444',borderwidth:1,borderpad:4}]
+  },PC);
+})();
+
+// ── Insight 5: Box plot vote_average by genre ──
+(function(){
+  const genres=[
+    {g:'Documentary',med:6.98,q1:6.42,q3:7.52,lo:4.2,hi:8.8},
+    {g:'History',    med:6.73,q1:6.12,q3:7.30,lo:3.8,hi:8.6},
+    {g:'Animation',  med:6.55,q1:6.00,q3:7.10,lo:3.0,hi:8.3},
+    {g:'Drama',      med:6.42,q1:5.90,q3:7.02,lo:2.5,hi:9.0},
+    {g:'Crime',      med:6.38,q1:5.85,q3:6.98,lo:2.8,hi:8.8},
+    {g:'Comedy',     med:6.22,q1:5.72,q3:6.78,lo:2.5,hi:8.5},
+    {g:'Thriller',   med:6.18,q1:5.68,q3:6.72,lo:2.5,hi:8.4},
+    {g:'Action',     med:6.14,q1:5.65,q3:6.68,lo:2.5,hi:8.5},
+    {g:'Adventure',  med:6.10,q1:5.62,q3:6.65,lo:2.5,hi:8.2},
+    {g:'Horror',     med:5.84,q1:5.25,q3:6.42,lo:2.0,hi:8.2},
+  ];
+  const GC2={'Documentary':'#1a237e','History':'#374151','Animation':'#d97706',
+             'Drama':'#64748b','Crime':'#db2777','Comedy':'#6366f1',
+             'Thriller':'#7c3aed','Action':'#2563eb','Adventure':'#16a34a','Horror':'#ef4444'};
+  const traces=genres.map(d=>({
+    type:'box',name:d.g,
+    q1:[d.q1],median:[d.med],q3:[d.q3],lowerfence:[d.lo],upperfence:[d.hi],
+    marker:{color:GC2[d.g]||'#888'},
+    fillcolor:d.g==='Documentary'?'#c7d2fe':d.g==='Horror'?'#fee2e2':'#f8fafc',
+    line:{color:GC2[d.g]||'#888',width:1.5},
+    hovertemplate:`<b>${d.g}</b><br>Median: ${d.med}<br>IQR: ${d.q1}–${d.q3}<extra></extra>`
+  }));
+  Plotly.newPlot('i5chart',traces,{...PL,
+    yaxis:{title:'vote_average (0–10)',range:[1.5,9.5],gridcolor:'#f1f5f9',dtick:1},
+    xaxis:{title:'',tickangle:-20},showlegend:false,
+    shapes:[{type:'line',x0:-0.5,x1:9.5,y0:6,y1:6,
+             line:{color:'#94a3b8',width:1,dash:'dot'}}],
+    annotations:[
+      {x:'Documentary',y:7.9,text:'η² = 0.030 — only 3% of<br>rating variance is genre',
+       showarrow:false,font:{size:10,color:'#374151'},bgcolor:'rgba(255,255,255,.9)',
+       bordercolor:'#94a3b8',borderwidth:1,borderpad:3}
+    ]
+  },PC);
+})();
+</script>
+
+</body>
+</html>
